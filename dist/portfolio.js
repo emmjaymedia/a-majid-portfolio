@@ -10,6 +10,7 @@
   const canvas = stage.querySelector('canvas');
   const context = canvas.getContext('2d');
   const statement = document.querySelector('.hero-statement');
+  const statementScroll = document.querySelector('.statement-scroll');
   const gallery = document.querySelector('.work-gallery');
   const projectList = gallery.querySelector('.project-list');
   const projectProgress = gallery.querySelector('.project-progress');
@@ -166,10 +167,12 @@
   }
 
   function updateStatement() {
-    const rect = statement.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, (innerHeight * .96 - rect.top) / (innerHeight * .32)));
+    const bounds = statementScroll.getBoundingClientRect();
+    const travel = Math.max(1, bounds.height - statementScroll.firstElementChild.offsetHeight);
+    const progress = motion ? Math.min(1, Math.max(0, -bounds.top / travel)) : 1;
+    statementScroll.style.setProperty('--statement-progress', progress);
     statementWords.forEach((word, index) => {
-      const opacity = motion ? Math.min(1, .32 + Math.max(0, progress * statementWords.length - index) * .32) : 1;
+      const opacity = motion ? Math.min(1, .46 + Math.max(0, progress * (statementWords.length + 1) - index) * .54) : 1;
       word.style.opacity = opacity;
     });
   }

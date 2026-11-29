@@ -48,9 +48,42 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 .hero .intro .hero-statement { margin: 0 auto; max-width: 46ch; color: var(--ink); text-align: center; text-transform: uppercase; font-size: clamp(1rem, 2.1vw, 1.82rem); line-height: 1.35; letter-spacing: -.028em; }
 .hero-statement span { color: var(--accent); font-weight: 700; }
 .hero-statement .reveal-word { color: inherit; font-weight: inherit; transition: opacity .2s; }
-.hero-rule { display: block; width: clamp(90px, 26vw, 340px); padding: 16px 0; margin: clamp(54px, 13vw, 190px) auto clamp(60px, 10vw, 145px); }
-.hero-rule::after { content: ''; display: block; height: 2px; background: var(--ink); transition: transform .25s; }
-.hero-rule:hover::after { transform: scaleX(.8); }
+.hero { overflow: clip; }
+.statement-scroll { min-height: 150svh; --statement-progress: 0; }
+.statement-pin {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding-block: 3rem;
+}
+.hero-rule {
+  position: absolute;
+  inset-inline: 0;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  align-content: center;
+  width: clamp(130px, 30vw, 360px);
+  min-height: 44px;
+  margin-inline: auto;
+}
+.hero-rule span { height: 2px; background: var(--line); }
+.hero-rule span::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--statement-progress));
+  transform-origin: left;
+}
+.hero-rule:is(:hover, :focus-visible) span { outline: 1px solid var(--ink); outline-offset: 3px; }
+:root[data-motion="off"] .statement-scroll { min-height: 0; }
+:root[data-motion="off"] .statement-pin { position: relative; min-height: 0; padding-block: 3rem 6rem; }
+@media (prefers-reduced-motion: reduce) {
+  .statement-scroll { min-height: 0; --statement-progress: 1; }
+  .statement-pin { position: relative; min-height: 0; padding-block: 3rem 6rem; }
+}
 .showcase { background: transparent; border: 0; padding: 0 0 clamp(70px, 12vw, 180px); }
 .work-heading h2, .expertise h2 { font-size: clamp(2.15rem, 5.6vw, 5.3rem); text-transform: uppercase; font-weight: 500; letter-spacing: -.065em; line-height: 1; margin: 0 0 15px; }
 .work-heading p { color: var(--muted); max-width: 41ch; line-height: 1.45; }
