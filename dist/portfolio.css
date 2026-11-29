@@ -73,19 +73,36 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 .project-caption a { color: var(--ink); white-space: nowrap; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
 .project-caption a:hover { border-color: currentColor; }
 .work-gallery.is-scroll-view {
+  min-height: calc(100svh + var(--project-steps, 0) * 72svh);
+}
+.is-scroll-view .project-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   display: flex;
   flex-direction: column;
-  position: relative;
-  isolation: isolate;
+  background: var(--bg);
 }
-.is-scroll-view .project-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.is-scroll-view .project-window {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: clip;
+}
+.is-scroll-view .project-list {
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 100%;
+  gap: 0;
+}
 .work-gallery.is-scroll-view .project {
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   grid-template-rows: 1fr auto auto 1fr;
   align-items: start;
   column-gap: clamp(24px, 5vw, 84px);
-  min-height: 77vh;
-  padding: 5vh 0 12vh;
+  padding: 4vh 0;
+}
+@media (max-height: 539px) {
+  .work-controls .view-toggle { display: none; }
 }
 .is-scroll-view .project-meta {
   grid-area: 2 / 1;
@@ -117,9 +134,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 }
 .is-scroll-view .project-caption a { text-transform: uppercase; font-size: .8rem; letter-spacing: .1em; }
 .project-progress {
-  position: sticky;
-  bottom: 0;
-  z-index: 4;
+  position: relative;
+  flex: none;
   display: flex;
   gap: clamp(8px, 1.8vw, 32px);
   background: var(--bg);

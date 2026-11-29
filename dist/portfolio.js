@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 761px)');
+  const desktop = matchMedia('(min-width: 761px) and (min-height: 540px)');
   const themeToggle = document.querySelector('.theme-toggle');
   const menuToggle = document.querySelector('.menu-toggle');
   const menu = document.querySelector('.site-menu');
@@ -13,6 +13,8 @@
   const gallery = document.querySelector('.work-gallery');
   const projectList = gallery.querySelector('.project-list');
   const projectProgress = gallery.querySelector('.project-progress');
+  const projectPin = gallery.querySelector('.project-pin');
+  const projectWindow = gallery.querySelector('.project-window');
   const viewToggle = document.querySelector('.view-toggle');
   const filters = [...document.querySelectorAll('.project-filters button')];
   const tabs = [...document.querySelectorAll('[data-hat]')];
@@ -198,6 +200,12 @@
     const enabled = desktop.matches && scrollView && hasProjects;
     gallery.classList.toggle('is-scroll-view', enabled);
     projectProgress.hidden = !enabled;
+    gallery.style.setProperty('--project-steps', Math.max(0, visibleProjects.length - 1));
+    if (!enabled) {
+      projectList.style.removeProperty('transform');
+      for (const card of projectList.children) card.inert = false;
+      activeProject = null;
+    }
     viewToggle.setAttribute('aria-pressed', String(enabled));
     viewToggle.textContent = enabled ? 'Gallery view' : 'Scroll view';
     schedule();
@@ -211,29 +219,34 @@
       number.textContent = String(index + 1).padStart(2, '0');
       number.setAttribute('aria-hidden', 'true');
       button.append(number, card.querySelector('h3').textContent);
-      button.addEventListener('click', () => card.scrollIntoView({
-        block: 'center',
-        behavior: motion ? 'smooth' : 'instant'
-      }));
+      button.addEventListener('click', () => {
+        const travel = gallery.offsetHeight - projectPin.offsetHeight;
+        const fraction = index / Math.max(1, visibleProjects.length - 1);
+        window.scrollTo({
+          top: scrollY + gallery.getBoundingClientRect().top + travel * fraction,
+          behavior: motion ? 'smooth' : 'instant'
+        });
+      });
       return button;
     }));
   }
 
   function updateProgress() {
     if (projectProgress.hidden) return;
-    const midpoint = innerHeight * .48;
-    let closest = 0;
-    let distance = Infinity;
-    visibleProjects.forEach((card, index) => {
-      const bounds = card.getBoundingClientRect();
-      const offset = Math.abs((bounds.top + bounds.bottom) / 2 - midpoint);
-      if (offset < distance) {
-        closest = index;
-        distance = offset;
-      }
-    });
+    const travel = gallery.offsetHeight - projectPin.offsetHeight;
+    const fraction = travel > 0 ? Math.max(0, Math.min(1, -gallery.getBoundingClientRect().top / travel)) : 0;
+    const slide = fraction * (visibleProjects.length - 1);
+    const closest = Math.round(slide);
+    const offset = (motion ? slide : closest) * projectWindow.clientHeight;
+    projectList.style.transform = 'translateY(' + -offset + 'px)';
     if (closest === activeProject) return;
     activeProject = closest;
+    visibleProjects.forEach((card, index) => {
+      if (index !== closest && card.contains(document.activeElement)) {
+        projectProgress.children[closest].focus({preventScroll: true});
+      }
+      card.inert = index !== closest;
+    });
     [...projectProgress.children].forEach((button, index) => {
       if (index === closest) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
