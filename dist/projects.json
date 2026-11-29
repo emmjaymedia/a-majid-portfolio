@@ -252,7 +252,7 @@
     "year": 2026,
     "cover": "/images/aviway-feature.png",
     "alt": "Aviway private aviation homepage with a jet at dusk",
-    "description": "A private aviation website concept that introduces the charter experience.",
+    "description": "Aviway is a private aviation website prototype that helps travelers explore aircraft, compare options, and understand how to request a charter. The project also explored when first-time travelers should verify their identity.",
     "problem": "The homepage needed to explain the offering quickly and give prospective travelers a clear next step.",
     "solution": "The hero pairs a direct message and a primary action with photography that establishes the private aviation context. The layout gives the offer priority before visitors move into the rest of the site.",
     "stack": [],
@@ -264,7 +264,67 @@
     ],
     "gallery": [],
     "published": true,
-    "sort_order": 3
+    "sort_order": 3,
+    "editorial": {
+      "hero": {
+        "url": "/images/aviway/hero.webp",
+        "alt": "Aviway homepage with the charter headline and an aircraft at dusk",
+        "width": 1920,
+        "height": 808
+      },
+      "sections": [
+        {
+          "title": "The brief",
+          "text": "First-time travelers need to understand what they can book, which aircraft suit their trip, and what to do next. Aviway gives them two starting points on the homepage: search for a trip or browse the fleet.",
+          "images": []
+        },
+        {
+          "title": "Search and compare",
+          "text": "The search form asks for departure and arrival, travel dates, and passenger count. Fleet cards make capacity, range, and estimated hourly rates easy to compare before opening the aircraft details. The prototype uses sample aircraft and indicative pricing.",
+          "images": [
+            [
+              {
+                "url": "/images/aviway/gulfstream.webp",
+                "alt": "Gulfstream G650 from the Aviway fleet",
+                "width": 1280,
+                "height": 860
+              },
+              {
+                "url": "/images/aviway/bombardier.webp",
+                "alt": "Bombardier Global 7500 from the Aviway fleet",
+                "width": 1280,
+                "height": 860
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Onboarding and verification",
+          "text": "A separate mobile prototype explored how to explain identity verification before a charter quote. I compared a compact prompt with a version that previewed the required documents on a 375 × 812 px frame. The comparison checked for clipping and used 24 px above the bottom safe area as the minimum clearance for the lower action.\nVerify now leads to document requirements. Browse later lets travelers explore with an unverified status banner and a way to resume verification.",
+          "images": []
+        },
+        {
+          "title": "Beyond the aircraft",
+          "text": "Empty Legs gives travelers a separate place to explore selected routes. The concierge section explains services around the flight, including chauffeurs, private transfers, catering, and travel assistance.",
+          "images": [
+            [
+              {
+                "url": "/images/aviway/empty-legs.webp",
+                "alt": "Private jet flying above the clouds",
+                "width": 1280,
+                "height": 1280
+              },
+              {
+                "url": "/images/aviway/concierge.webp",
+                "alt": "Private jet cabin interior featured on Aviway",
+                "width": 1280,
+                "height": 860
+              }
+            ]
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "forma",
