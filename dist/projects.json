@@ -378,7 +378,7 @@
     "year": 2026,
     "cover": "/images/clario-feature.jpg",
     "alt": "Clario on-screen assistant homepage with cream background, violet mascot, and Join the waitlist button",
-    "description": "A product and website experience introducing an on-screen assistant and inviting visitors to join the waitlist.",
+    "description": "Clario is an on-screen assistant I co-founded to help people find their next step in the app they’re already using. It explains what to do, points to the relevant control, and guides people through a task one step at a time.",
     "problem": "The landing page introduces an on-screen assistant and gives interested visitors a way to join the waitlist.",
     "solution": "The opening message describes the immediate benefit in plain language. The mascot and violet accents establish a visual identity, while the waitlist action stays prominent.",
     "stack": [],
@@ -390,7 +390,46 @@
     ],
     "gallery": [],
     "published": true,
-    "sort_order": 6
+    "sort_order": 6,
+    "editorial": {
+      "hero": {
+        "url": "/images/clario-feature.jpg",
+        "alt": "Clario on-screen assistant homepage with cream background, violet mascot, and Join the waitlist button",
+        "width": 2048,
+        "height": 1103
+      },
+      "sections": [
+        {
+          "title": "The brief",
+          "text": "Help is often a tab away just when someone needs to find a control or understand what to click. Clario explores how to keep guidance in the workspace so people can stay with the task, whether they’re learning an editing tool or finding their way around a CRM.",
+          "images": []
+        },
+        {
+          "title": "Approach",
+          "text": "Make each instruction actionable. Clario pairs a short explanation with a visual pointer to the relevant control, then advances one step at a time. The product site introduces that interaction in plain language and gives visitors a way to try the concept before joining the waitlist.",
+          "images": []
+        },
+        {
+          "title": "Interactive walkthrough",
+          "text": "The Photoshop example starts with a task: add a headline to a photo. Clario first points to the Type tool and explains what it does. Visitors can follow the pointer or advance using Show next step. The demo simulates guidance on a reference workspace.",
+          "images": [
+            [
+              {
+                "url": "/images/clario/workspace.webp",
+                "alt": "The Photoshop reference workspace used in Clario’s headline walkthrough",
+                "width": 1600,
+                "height": 866
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Early access and roadmap",
+          "text": "The public site offers the interactive concept and a waitlist for early access. Planned directions include letting individuals bring a compatible agent and helping enterprises deploy on infrastructure they control.",
+          "images": []
+        }
+      ]
+    }
   },
   {
     "id": "dalo-crm",
