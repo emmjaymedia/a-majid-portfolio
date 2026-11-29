@@ -378,15 +378,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 /* Keep the full site previews readable in either Work view. */
 .work-gallery .project-media[href$="=aviway"] { --preview-ratio: calc(2048 / 862); }
 .work-gallery .project-media[href$="=clario"] { --preview-ratio: calc(2048 / 1103); }
-.work-gallery .project-media:is([href$="=aviway"], [href$="=clario"]) {
+.work-gallery .project-media[href$="=vora-studio"] { --preview-ratio: calc(929 / 648); }
+.work-gallery .project-media:is([href$="=aviway"], [href$="=clario"], [href$="=vora-studio"]) {
   aspect-ratio: auto;
   max-height: none;
 }
-.work-gallery.is-scroll-view .project-media:is([href$="=aviway"], [href$="=clario"]) {
+.work-gallery.is-scroll-view .project-media:is([href$="=aviway"], [href$="=clario"], [href$="=vora-studio"]) {
   max-width: calc(58vh * var(--preview-ratio));
   justify-self: center;
 }
-.work-gallery .project-media:is([href$="=aviway"], [href$="=clario"]) img {
+.work-gallery .project-media:is([href$="=aviway"], [href$="=clario"], [href$="=vora-studio"]) img {
   height: auto;
   transform: none;
 }
