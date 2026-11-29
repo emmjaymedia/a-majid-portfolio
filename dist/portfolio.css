@@ -225,17 +225,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
   .about > .wrap { width: calc(100% - var(--gutter) * 2); }
   .about .about-lead { text-align: start; }
 }
-.expertise { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 18px 7%; align-items: start; padding-block: clamp(72px, 12vw, 175px); }
+.expertise { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-rows: max-content 1fr; gap: 20px 6%; align-items: start; padding-block: clamp(56px, 8.5vw, 130px); }
 .expertise .section-top { margin: 0; grid-area: 1 / 1; }
+.expertise .section-top h2 { margin-bottom: 0; }
 .expertise .hat-tabs { grid-area: 2 / 1; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; overflow: visible; }
 .expertise .hat-tabs button { border-radius: 6px; padding: 8px 12px; white-space: normal; text-align: left; }
 .expertise .hat-tabs [aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .expertise .hat-panel { grid-area: 1 / 2 / span 2; grid-template-columns: 1fr; gap: 16px; }
 .expertise .hat-panel .card { padding: 0; background: transparent; border: 0; border-radius: 0; }
-.expertise .hat-intro h3 { font-size: clamp(1.35rem, 3vw, 2.65rem); }
-.expertise .hat-side { border-top: 1px solid var(--line); padding-top: 18px; }
+.expertise .hat-intro { min-height: 0; }
+.expertise .hat-intro h3 { font-size: clamp(1.35rem, 3vw, 2.65rem); margin-bottom: 16px; }
+.expertise .hat-intro .hat-description { margin-bottom: 0; }
+.expertise .hat-intro ul { margin: 18px 0 0; }
+.expertise .hat-intro li { padding-block: 6px; }
+.expertise .hat-side { border-top: 1px solid var(--line); padding-top: 14px; }
 .expertise .proof { display: none; }
-.expertise .eyebrow { color: var(--muted); }
+.expertise .eyebrow { color: var(--muted); margin-bottom: 14px; }
 .portfolio-more { border-block: 1px solid var(--line); padding-block: 8px; }
 .portfolio-more > summary { padding: 15px 0; cursor: pointer; }
 .portfolio-more > .wrap { width: 100%; }
@@ -296,7 +301,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
   .work-gallery .project-media { aspect-ratio: 5 / 3; }
   .project-caption { display: grid; gap: 8px; font-size: .9rem; }
   .project-caption a { justify-self: start; }
-  .expertise { grid-template-columns: 1fr; }
+  .expertise { grid-template-columns: 1fr; grid-template-rows: auto; }
   .expertise .section-top, .expertise .hat-tabs, .expertise .hat-panel { grid-area: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
