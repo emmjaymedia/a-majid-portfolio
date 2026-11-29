@@ -145,9 +145,9 @@
     "year": 2026,
     "cover": "/images/kuwo-feature.png",
     "alt": "Kuwo fintech app branding on two mobile screens",
-    "description": "A visual identity and mobile presentation for a fintech product.",
-    "problem": "Kuwo needed an introduction that made the fintech product feel recognizable at mobile scale.",
-    "solution": "The visual direction pairs a bold green palette with a restrained wordmark. The contrasting mobile mockups show how the same identity reads on saturated and neutral surfaces.",
+    "description": "This fintech product digitises and automates the traditional Adashe savings system, making it easier and safer for trusted groups to save together. Users can create savings circles, contribute on a weekly or monthly basis, and enjoy automated payout rotation without the stress of manual coordination.",
+    "problem": "Traditional Adashe savings rely on manual cash handling, informal reminders, and a coordinator to manage contributions and payouts. Incomplete records make payments, balances, and payout order difficult to verify.",
+    "solution": "Kuwo brings savings circles into a mobile app with scheduled contributions, automated payouts, reminders, and shared visibility into group progress.",
     "stack": [],
     "links": [
       {
@@ -157,7 +157,92 @@
     ],
     "gallery": [],
     "published": true,
-    "sort_order": 2
+    "sort_order": 2,
+    "editorial": {
+      "hero": {
+        "url": "/images/kuwo/hero.webp",
+        "alt": "Two Kuwo app splash screens on a mint-green background",
+        "width": 1600,
+        "height": 1147
+      },
+      "sections": [
+        {
+          "title": "The brief",
+          "text": "Traditional Adashe savings rely on manual cash handling, informal reminders, and a coordinator to manage contributions and payouts. Incomplete records make payments, balances, and payout order difficult to verify. Missed payments and unclear records can create disputes among members. The design needed to make those records visible while keeping the group at the centre of the experience.",
+          "images": []
+        },
+        {
+          "title": "User research",
+          "text": "The project used informal interviews, surveys, and observation of existing Ajo groups. Traders, salary earners, freelancers, and small business owners shared how often they contributed and where the process broke down.\nTwo personas captured different needs. Aisha, a trader, needed a simple way to track what everyone had paid. Daniel, a software support worker, wanted clearer records and fewer delays in receiving payouts.",
+          "images": [
+            [
+              {
+                "url": "/images/kuwo/personas.webp",
+                "alt": "Kuwo research personas Aisha and Daniel, with their savings needs and pain points",
+                "width": 1600,
+                "height": 1347
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Approach",
+          "text": "Kuwo brings savings circles into a mobile app with scheduled contributions, automated payouts, reminders, and shared visibility into group progress. Members can check contributions and payout schedules, while reminders help keep payments on track. The interface pairs a green brand palette with a neutral base for forms and financial details.",
+          "images": [
+            [
+              {
+                "url": "/images/kuwo/identity.webp",
+                "alt": "Kuwo brand applications across app icons, campaign artwork, and a wristband",
+                "width": 1373,
+                "height": 1350
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Create or join a circle",
+          "text": "After verifying their phone number, users can start a thrift group or join an existing one. Organisers set the group details and payout rotation. Prospective members can review the group details before joining.",
+          "images": [
+            [
+              {
+                "url": "/images/kuwo/login.webp",
+                "alt": "Kuwo login screens showing phone number entry and OTP verification",
+                "width": 1200,
+                "height": 944
+              }
+            ],
+            [
+              {
+                "url": "/images/kuwo/create-circle.webp",
+                "alt": "Kuwo screens for creating a thrift group and setting the payout rotation",
+                "width": 1200,
+                "height": 802
+              },
+              {
+                "url": "/images/kuwo/join-circle.webp",
+                "alt": "Kuwo screens for finding, reviewing, and joining a thrift group",
+                "width": 1200,
+                "height": 964
+              }
+            ]
+          ]
+        },
+        {
+          "title": "The app in use",
+          "text": "The dashboard, wallet, and transaction screens give members a place to follow their savings activity and check what has been paid.",
+          "images": [
+            [
+              {
+                "url": "/images/kuwo/dashboard.webp",
+                "alt": "Kuwo dashboard, wallet, transactions, and profile screens",
+                "width": 1200,
+                "height": 772
+              }
+            ]
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "aviway",
