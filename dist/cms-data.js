@@ -46,6 +46,13 @@ export function study(project) {
  const dimensions = item => Number.isInteger(item.width) && Number.isInteger(item.height)
   ? ` width="${item.width}" height="${item.height}"`
   : ''
+ const clarioPreview = (url, title, caption) => `<figure class="case-live-preview">
+   <figcaption>
+    <span>${caption}</span>
+    <a href="${url}" target="_blank" rel="noopener noreferrer">Open Clario in a new tab</a>
+   </figcaption>
+   <iframe class="case-cover" src="${url}" title="${title}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </figure>`
  const editorialSections = project.editorial?.sections?.map(chapter => {
   const media = chapter.images.map(row => {
    const figures = row.filter(item => item.url && safeURL(item.url, true)).map(item => `<figure>
@@ -53,7 +60,10 @@ export function study(project) {
    </figure>`).join('')
    return figures ? `<div class="case-editorial-images">${figures}</div>` : ''
   }).join('')
-  return section(chapter.title, paragraphs(chapter.text), media)
+  const welcome = project.slug === 'clario' && chapter.title === 'Early access and roadmap'
+   ? `<div class="case-editorial-images">${clarioPreview('https://www.clario.click/', 'Clario welcome and waitlist preview', 'Live welcome screen. Select Waitlist to open the signup page.')}</div>`
+   : ''
+  return section(chapter.title, paragraphs(chapter.text), media + welcome)
  }).join('')
  const gallery = (project.gallery || []).filter(item => item.url && safeURL(item.url, true))
  const links = (project.links || []).filter(link => link.url && safeURL(link.url))
@@ -64,13 +74,7 @@ export function study(project) {
    <dl class="case-meta">${metadata.filter(([, value]) => value).map(([label, value]) =>
     `<div><dt>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
   </div>
-  ${project.slug === 'clario' ? `<figure class="case-live-preview">
-   <figcaption>
-    <span>Live preview. Scroll inside to try the walkthrough.</span>
-    <a href="https://www.clario.click/home" target="_blank" rel="noopener noreferrer">Open Clario in a new tab</a>
-   </figcaption>
-   <iframe class="case-cover" src="https://www.clario.click/home" title="Interactive Clario website preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
-  </figure>` : 
+  ${project.slug === 'clario' ? clarioPreview('https://www.clario.click/home', 'Interactive Clario website preview', 'Live preview. Scroll inside to try the walkthrough.') : 
    cover ? `<img class="cover case-cover" src="${e(cover)}" alt="${e(hero.alt)}"${dimensions(hero)} fetchpriority="high">` : ''}
   ${editorialSections || section('The brief', paragraphs(project.problem)) + section('Approach', paragraphs(project.solution))}
   ${section('Tools & technologies', project.stack?.length
