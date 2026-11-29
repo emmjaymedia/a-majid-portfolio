@@ -2,7 +2,6 @@
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 761px)');
-  const motionToggle = document.querySelector('.motion-toggle');
   const themeToggle = document.querySelector('.theme-toggle');
   const menuToggle = document.querySelector('.menu-toggle');
   const menu = document.querySelector('.site-menu');
@@ -20,13 +19,13 @@
   const filters = [...document.querySelectorAll('.project-filters button')];
   const tabs = [...document.querySelectorAll('[data-hat]')];
   const roles = ['Product Engineer', 'UX Researcher', 'Product Designer', 'Full-stack Developer'];
-  const particles = Array.from({length: 360}, (_, index) => ({
+  const particles = Array.from({length: 780}, (_, index) => ({
     angle: index * 2.399963,
-    position: (index + .5) / 360,
-    radius: .45 + index % 5 * .19
+    position: (index + .5) / 780,
+    radius: .4 + index % 7 * .19,
+    brightness: .22 + index % 13 * .037
   }));
 
-  let motionPreference = read('portfolio-motion');
   let motion = false;
   let activeFilter = 'all';
   let scrollView = false;
@@ -67,9 +66,8 @@
   }
 
   function applyMotion() {
-    motion = motionPreference === null ? !reduced.matches : motionPreference === 'on';
+    motion = !reduced.matches;
     root.dataset.motion = motion ? 'on' : 'off';
-    motionToggle.setAttribute('aria-pressed', String(motion));
     heroStarted = performance.now();
     if (!motion) displayRole(defaultTitle);
     if (!motion) projectList.querySelectorAll('[data-entering]').forEach(card => delete card.dataset.entering);
@@ -111,18 +109,18 @@
   function drawField(time) {
     if (!context || !width || !height) return;
     context.clearRect(0, 0, width, height);
-    if (!motion) return;
     const scale = Math.min(width, height);
-    context.fillStyle = dark ? '#e4c590' : '#a24c34';
-    for (const {angle, position, radius} of particles) {
+    context.fillStyle = dark ? '#ffe2a2' : '#8e5832';
+    for (const {angle, position, radius, brightness} of particles) {
       const t = position * Math.PI * 2;
-      const x = width * .52 + Math.cos(t * 2 + time) * width * .24 + Math.cos(angle) * scale * .053;
-      const y = height * .49 + Math.sin(t * 3 - time) * height * .26 + Math.sin(angle) * scale * .051;
+      const x = width * .52 + Math.cos(t * 2 + time) * width * .34 + Math.cos(angle) * scale * .053;
+      const y = height * .49 + Math.sin(t * 3 - time) * height * .30 + Math.sin(angle) * scale * .051;
       const distance = pointer ? Math.hypot(pointer.x - x, pointer.y - y) : Infinity;
       const strength = Math.max(0, 1 - distance / 160);
-      context.globalAlpha = (dark ? .13 : .10) + strength * .44;
+      const shimmer = .78 + Math.sin(angle + time * 11) * .22;
+      context.globalAlpha = Math.min(1, brightness * shimmer * (dark ? 1 : .65) + strength * .32);
       context.beginPath();
-      context.arc(x + strength * 9 * Math.cos(angle), y + strength * 9 * Math.sin(angle), radius + strength, 0, Math.PI * 2);
+      context.arc(x + strength * 9 * Math.cos(angle), y + strength * 9 * Math.sin(angle), radius + strength * 1.3, 0, Math.PI * 2);
       context.fill();
     }
     context.globalAlpha = 1;
@@ -234,7 +232,7 @@
     updatePreview();
     if (heroVisible || !motion) {
       if (motion) animateTitle(now);
-      drawField(now / 8500);
+      drawField(motion ? now / 8500 : 0);
     }
     if (motion && heroVisible && !document.hidden) schedule();
   }
@@ -301,11 +299,28 @@
     applyTheme(theme);
     save('portfolio-theme', theme);
   });
-  motionToggle.addEventListener('click', () => {
-    motionPreference = motion ? 'off' : 'on';
-    save('portfolio-motion', motionPreference);
-    applyMotion();
-  });
+  const cursor = document.querySelector('.portfolio-cursor');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  document.addEventListener('pointermove', event => {
+    if (!finePointer.matches || event.pointerType !== 'mouse') return;
+    const target = event.target;
+    const input = target.closest('input, textarea, select, [contenteditable], video, iframe');
+    const state = input ? '' : target.closest('a, button, summary, [role="tab"]') ? 'action'
+      : target.closest('h1, h2, h3, p, li, strong') ? 'text' : 'default';
+    root.classList.toggle('has-round-cursor', Boolean(state));
+    cursor.hidden = !state;
+    cursor.dataset.state = state;
+    cursor.style.left = event.clientX + 'px';
+    cursor.style.top = event.clientY + 'px';
+  }, {passive: true});
+  function hideCursor() {
+    root.classList.remove('has-round-cursor');
+    cursor.hidden = true;
+  }
+  document.documentElement.addEventListener('pointerleave', hideCursor);
+  window.addEventListener('blur', hideCursor);
+  finePointer.addEventListener('change', hideCursor);
+
   stage.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse') return;
     const bounds = stage.getBoundingClientRect();

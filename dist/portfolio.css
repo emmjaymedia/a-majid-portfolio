@@ -172,3 +172,73 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 .contact { margin-top: 0; }
 .extra-profile { padding-top: 28px; }
 .extra-profile .work-ribbon { display: block; margin: 32px 0; transform: none; }
+
+.site-menu .theme-toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 34px;
+  padding: 3px;
+  border: 1px solid #8f7956;
+  border-radius: 99px;
+  background: #e8e0d1;
+}
+.site-menu .theme-toggle::after {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border: 0;
+  transform: translateY(-50%);
+  background: #a49784;
+}
+.site-menu .theme-toggle[aria-pressed="true"] { background: #111110; }
+.site-menu .theme-toggle[aria-pressed="true"]::after { right: auto; left: 11px; background: #50504d; }
+.theme-orb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #fff4d3, #e9b859 67%, #a97b2d);
+  box-shadow: 0 0 10px #e8ba5f55;
+  transition: transform .25s, background .25s;
+}
+.theme-toggle[aria-pressed="true"] .theme-orb {
+  transform: translateX(30px);
+  background: radial-gradient(circle at 33% 29%, #fff8df 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 61% 24%, #fff9e8 0 1px, transparent 1.6px),
+    radial-gradient(circle at 52% 56%, #fff9e8 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 77% 65%, #ffefc8 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 30% 70%, #fff2d1 0 .9px, transparent 1.5px),
+    radial-gradient(circle at 40% 35%, #fff2d2, #dabc80 65%, #8d7145);
+}
+.portfolio-cursor {
+  position: fixed;
+  z-index: 100;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: width .18s, height .18s, background .18s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .has-round-cursor body, .has-round-cursor body * { cursor: none !important; }
+  .portfolio-cursor[data-state="action"] { width: 36px; height: 36px; background: transparent; }
+  .portfolio-cursor[data-state="text"] { width: 22px; height: 22px; background: transparent; }
+}
+.showcase > .wrap { width: min(1280px, 80%); }
+.work-gallery:not(.is-scroll-view) .project-list { grid-template-columns: minmax(0, 1fr); gap: clamp(52px, 9vw, 140px); }
+.work-gallery:not(.is-scroll-view) .project-meta { margin-bottom: clamp(12px, 2.5vw, 34px); }
+.work-gallery:not(.is-scroll-view) .project-meta span { text-transform: uppercase; }
+.work-gallery:not(.is-scroll-view) .project-media { aspect-ratio: 5 / 3; border-radius: 8px; }
+.work-gallery:not(.is-scroll-view) .project-caption a { text-transform: uppercase; font-size: .82rem; }
+@media (max-width: 760px) {
+  .showcase > .wrap { width: calc(100% - var(--gutter) * 2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-orb, .portfolio-cursor { transition: none; }
+}
