@@ -477,6 +477,30 @@
     ],
     "gallery": [],
     "published": true,
-    "sort_order": 8
+    "sort_order": 8,
+    "editorial": {
+      "sections": [
+        {
+          "title": "The brief",
+          "text": "I built VORA as a personal front-end project for an independent design studio. The site needed to make three things easy to find: the studio’s work, the services it offers, and how to start a conversation.",
+          "images": []
+        },
+        {
+          "title": "Motion and interaction",
+          "text": "The opening film introduces the studio’s visual direction. Visitors can pause the film and moving logos from the hero. The site also respects reduced-motion preferences.",
+          "images": []
+        },
+        {
+          "title": "Projects and journal",
+          "text": "The homepage introduces selected work, and the project archive lets visitors open individual studies. The journal gives editorial content its own space. Both use repeatable page structures so new entries can follow the same design.",
+          "images": []
+        },
+        {
+          "title": "From browsing to enquiry",
+          "text": "Visitors can move from a service or partnership option to the enquiry form. In this build, the form saves a text file locally.",
+          "images": []
+        }
+      ]
+    }
   }
 ]

@@ -46,12 +46,12 @@ export function study(project) {
  const dimensions = item => Number.isInteger(item.width) && Number.isInteger(item.height)
   ? ` width="${item.width}" height="${item.height}"`
   : ''
- const clarioPreview = (url, title, caption) => `<figure class="case-live-preview">
+ const livePreview = (url, title, caption, siteName) => `<figure class="case-live-preview">
    <figcaption>
     <span>${caption}</span>
-    <a href="${url}" target="_blank" rel="noopener noreferrer">Open Clario in a new tab</a>
+    <a href="${url}" target="_blank" rel="noopener noreferrer">Open ${siteName} in a new tab</a>
    </figcaption>
-   <iframe class="case-cover" src="${url}" title="${title}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+   <iframe class="case-cover" src="${url}" title="${title}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
   </figure>`
  const editorialSections = project.editorial?.sections?.map(chapter => {
   const media = chapter.images.map(row => {
@@ -61,10 +61,16 @@ export function study(project) {
    return figures ? `<div class="case-editorial-images">${figures}</div>` : ''
   }).join('')
   const welcome = project.slug === 'clario' && chapter.title === 'Early access and roadmap'
-   ? `<div class="case-editorial-images">${clarioPreview('https://www.clario.click/', 'Clario welcome and waitlist preview', 'Live welcome screen. Select Waitlist to open the signup page.')}</div>`
+   ? `<div class="case-editorial-images">${livePreview('https://www.clario.click/', 'Clario welcome and waitlist preview', 'Live welcome screen. Select Waitlist to open the signup page.', 'Clario')}</div>`
    : ''
   return section(chapter.title, paragraphs(chapter.text), media + welcome)
  }).join('')
+ const liveHero = {
+  clario: ['https://www.clario.click/home', 'Interactive Clario website preview',
+   'Live preview. Scroll inside to try the walkthrough.', 'Clario'],
+  'vora-studio': ['https://vora-studio-sable.vercel.app/', 'Interactive VORA Studio website preview',
+   'Live preview. Scroll inside to explore the studio, projects, and journal.', 'VORA Studio']
+ }[project.slug]
  const gallery = (project.gallery || []).filter(item => item.url && safeURL(item.url, true))
  const links = (project.links || []).filter(link => link.url && safeURL(link.url))
  return `<article class="case-article">
@@ -74,7 +80,7 @@ export function study(project) {
    <dl class="case-meta">${metadata.filter(([, value]) => value).map(([label, value]) =>
     `<div><dt>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
   </div>
-  ${project.slug === 'clario' ? clarioPreview('https://www.clario.click/home', 'Interactive Clario website preview', 'Live preview. Scroll inside to try the walkthrough.') : 
+  ${liveHero ? livePreview(...liveHero) :
    cover ? `<img class="cover case-cover" src="${e(cover)}" alt="${e(hero.alt)}"${dimensions(hero)} fetchpriority="high">` : ''}
   ${editorialSections || section('The brief', paragraphs(project.problem)) + section('Approach', paragraphs(project.solution))}
   ${section('Tools & technologies', project.stack?.length
