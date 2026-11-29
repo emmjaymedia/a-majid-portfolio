@@ -12,9 +12,7 @@
   const statement = document.querySelector('.hero-statement');
   const gallery = document.querySelector('.work-gallery');
   const projectList = gallery.querySelector('.project-list');
-  const preview = gallery.querySelector('.project-stage');
-  const previewImage = preview.querySelector('img');
-  const previewCaption = preview.querySelector('span');
+  const projectProgress = gallery.querySelector('.project-progress');
   const viewToggle = document.querySelector('.view-toggle');
   const filters = [...document.querySelectorAll('.project-filters button')];
   const tabs = [...document.querySelectorAll('[data-hat]')];
@@ -41,6 +39,7 @@
   let statementText = '';
   let dark = false;
   let activeProject;
+  let visibleProjects = [];
   const enteringObserver = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -176,6 +175,7 @@
     activeProject = null;
     const cards = [...projectList.children];
     const matching = cards.filter(card => activeFilter === 'all' || card.dataset.collections.split(' ').includes(activeFilter));
+    visibleProjects = matching;
     const visible = new Set(matching);
     for (const card of cards) {
       card.hidden = !visible.has(card);
@@ -189,6 +189,7 @@
     const status = document.querySelector('.project-status');
     status.classList.toggle('sr-only', count !== 0);
     if (announce || count === 0) status.textContent = message;
+    buildProjectProgress();
     applyGalleryView(count > 0);
     schedule();
   }
@@ -196,40 +197,53 @@
   function applyGalleryView(hasProjects = Boolean(projectList.querySelector('.project:not([hidden])'))) {
     const enabled = desktop.matches && scrollView && hasProjects;
     gallery.classList.toggle('is-scroll-view', enabled);
-    preview.hidden = !enabled;
+    projectProgress.hidden = !enabled;
     viewToggle.setAttribute('aria-pressed', String(enabled));
     viewToggle.textContent = enabled ? 'Gallery view' : 'Scroll view';
     schedule();
   }
 
-  function showProject(card) {
-    if (!card || card === activeProject) return;
-    const image = card.querySelector('img');
-    previewImage.src = image.src;
-    previewCaption.textContent = card.querySelector('h3').textContent;
-    activeProject = card;
+  function buildProjectProgress() {
+    projectProgress.replaceChildren(...visibleProjects.map((card, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const number = document.createElement('span');
+      number.textContent = String(index + 1).padStart(2, '0');
+      number.setAttribute('aria-hidden', 'true');
+      button.append(number, card.querySelector('h3').textContent);
+      button.addEventListener('click', () => card.scrollIntoView({
+        block: 'center',
+        behavior: motion ? 'smooth' : 'instant'
+      }));
+      return button;
+    }));
   }
 
-  function updatePreview() {
-    if (preview.hidden) return;
-    const midpoint = innerHeight * .53;
-    let closest;
+  function updateProgress() {
+    if (projectProgress.hidden) return;
+    const midpoint = innerHeight * .48;
+    let closest = 0;
     let distance = Infinity;
-    for (const card of projectList.querySelectorAll('.project:not([hidden])')) {
+    visibleProjects.forEach((card, index) => {
       const bounds = card.getBoundingClientRect();
       const offset = Math.abs((bounds.top + bounds.bottom) / 2 - midpoint);
       if (offset < distance) {
-        closest = card;
+        closest = index;
         distance = offset;
       }
-    }
-    showProject(closest);
+    });
+    if (closest === activeProject) return;
+    activeProject = closest;
+    [...projectProgress.children].forEach((button, index) => {
+      if (index === closest) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
   }
 
   function render(now) {
     frame = 0;
     updateStatement();
-    updatePreview();
+    updateProgress();
     if (heroVisible || !motion) {
       if (motion) animateTitle(now);
       drawField(motion ? now / 8500 : 0);
@@ -278,9 +292,6 @@
     });
   }
 
-  projectList.addEventListener('focusin', event => {
-    if (!preview.hidden) showProject(event.target.closest('.project'));
-  });
   document.addEventListener('visibilitychange', schedule);
   document.addEventListener('click', event => {
     if (!event.target.closest('.portfolio-nav')) toggleMenu(false);

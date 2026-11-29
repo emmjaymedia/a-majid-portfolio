@@ -72,16 +72,72 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 .project-caption p { max-width: 57ch; margin: 0; line-height: 1.48; }
 .project-caption a { color: var(--ink); white-space: nowrap; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
 .project-caption a:hover { border-color: currentColor; }
-.work-gallery.is-scroll-view { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
-.project-stage { grid-column: 2; grid-row: 1; position: sticky; top: 17vh; }
-.project-stage img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); border-radius: 6px; }
-.project-stage span { display: block; color: var(--muted); font-size: .875rem; margin-top: 10px; }
-.is-scroll-view .project-list { grid-column: 1; grid-row: 1; gap: 0; }
-.is-scroll-view .project { align-content: center; min-height: 55vh; border-top: 1px solid var(--line); }
-.is-scroll-view .project-meta { flex-direction: column-reverse; }
-.is-scroll-view .project-media { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
-.is-scroll-view .project-media:focus-visible { clip-path: none; position: static; width: 100%; height: auto; }
-.is-scroll-view .project-caption { align-items: flex-start; flex-direction: column; }
+.work-gallery.is-scroll-view {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
+.is-scroll-view .project-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.work-gallery.is-scroll-view .project {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: start;
+  column-gap: clamp(24px, 5vw, 84px);
+  min-height: 77vh;
+  padding: 5vh 0 12vh;
+}
+.is-scroll-view .project-meta {
+  grid-area: 2 / 1;
+  display: grid;
+  justify-content: start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.work-gallery.is-scroll-view .project-meta h3 {
+  font-size: clamp(1.9rem, 4vw, 4.6rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+.is-scroll-view .project-meta span { text-align: start; text-transform: uppercase; letter-spacing: .12em; }
+.is-scroll-view .project-media {
+  grid-area: 1 / 2 / -1;
+  align-self: center;
+  aspect-ratio: 16 / 10;
+  max-height: 58vh;
+  background: var(--panel);
+}
+.is-scroll-view .project-media img { object-fit: contain; }
+.is-scroll-view .project-caption {
+  grid-area: 3 / 1;
+  align-items: flex-start;
+  flex-direction: column;
+  margin-top: 0;
+  gap: 22px;
+}
+.is-scroll-view .project-caption a { text-transform: uppercase; font-size: .8rem; letter-spacing: .1em; }
+.project-progress {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  gap: clamp(8px, 1.8vw, 32px);
+  background: var(--bg);
+  padding: 10px 0 12px;
+}
+.project-progress button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: start;
+  font-size: .75rem;
+}
+.project-progress button span { margin-right: .5em; font-variant-numeric: tabular-nums; }
+.project-progress button[aria-current="true"] { border-color: currentColor; color: var(--ink); }
 .discipline-strip { overflow: hidden; border-block: 1px solid var(--line); padding: 15px 0; }
 .discipline-strip > div { display: flex; width: max-content; animation: disciplines 30s linear infinite; }
 .discipline-strip span { white-space: pre; text-transform: uppercase; font-size: clamp(1.4rem, 3vw, 3.5rem); letter-spacing: -.05em; }

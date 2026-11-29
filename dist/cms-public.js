@@ -18,9 +18,11 @@ function projectCard(project) {
   </article>`
 }
 
+const excludedProjects = new Set(['forma', 'zest', 'dalo-crm', 'darlo-crm'])
+
 try {
   const list = await projects()
-  document.querySelector('.project-list').innerHTML = list.filter(project => project.published).map(projectCard).join('')
+  document.querySelector('.project-list').innerHTML = list.filter(project => project.published && !excludedProjects.has(project.slug)).map(projectCard).join('')
   window.dispatchEvent(new Event('projectsupdated'))
 } catch (error) {
   console.error('Using built-in portfolio projects:', error.message)
