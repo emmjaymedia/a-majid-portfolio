@@ -6,10 +6,29 @@ export async function client() {
   return clientPromise;
 }
 export async function projects(admin=false) {
- const db=await client();
- if(db){const {data,error}=await db.from('portfolio_projects').select('*').order('sort_order');if(error)throw error;return data;}
- if(admin)throw new Error('Content service is not connected yet. Complete the setup in cms/SETUP.md.');
- return fetch('/projects.json').then(r=>{if(!r.ok)throw new Error('Projects could not be loaded.');return r.json()});
+ if(admin) {
+  const db=await client();
+  if(!db)throw new Error('Content service is not connected yet. Complete the setup in cms/SETUP.md.');
+  const {data,error}=await db.from('portfolio_projects').select('*').order('sort_order');
+  if(error)throw error;
+  return data;
+ }
+ try {
+  const config=await fetch('/cms-config.json').then(response=>response.json());
+  if(config.supabaseUrl&&config.publishableKey) {
+   const endpoint=new URL('/rest/v1/portfolio_projects?select=*&published=eq.true&order=sort_order',config.supabaseUrl);
+   const response=await fetch(endpoint,{
+    headers:{apikey:config.publishableKey},
+    signal:AbortSignal.timeout(4500)
+   });
+   if(response.ok)return await response.json();
+  }
+ } catch {
+  // The public portfolio can still show its bundled case studies.
+ }
+ const response=await fetch('/projects.json');
+ if(!response.ok)throw new Error('Projects could not be loaded.');
+ return response.json();
 }
 export function study(p) {
  const e=escapeHTML, para=t=>e(t).replace(/\n/g,'<br>');
