@@ -37,11 +37,24 @@ export function study(project) {
  const e = escapeHTML
  const paragraphs = value => (value || '').trim().split(/\n+/).filter(Boolean)
   .map(line => `<p>${e(line)}</p>`).join('')
- const section = (title, body) => body
-  ? `<section class="case-section"><h2>${title}</h2><div class="case-section-body">${body}</div></section>`
+ const section = (title, body, media = '') => body || media
+  ? `<section class="case-section"><h2>${e(title)}</h2><div class="case-section-body">${body}</div>${media}</section>`
   : ''
  const metadata = [['Discipline', project.category], ['Year', project.year]]
- const cover = project.cover && safeURL(project.cover, true)
+ const hero = project.editorial?.hero ?? {url: project.cover, alt: project.alt}
+ const cover = hero.url && safeURL(hero.url, true)
+ const dimensions = item => Number.isInteger(item.width) && Number.isInteger(item.height)
+  ? ` width="${item.width}" height="${item.height}"`
+  : ''
+ const editorialSections = project.editorial?.sections?.map(chapter => {
+  const media = chapter.images.map(row => {
+   const figures = row.filter(item => item.url && safeURL(item.url, true)).map(item => `<figure>
+    <img src="${e(safeURL(item.url, true))}" alt="${e(item.alt)}"${dimensions(item)} loading="lazy" decoding="async">
+   </figure>`).join('')
+   return figures ? `<div class="case-editorial-images">${figures}</div>` : ''
+  }).join('')
+  return section(chapter.title, paragraphs(chapter.text), media)
+ }).join('')
  const gallery = (project.gallery || []).filter(item => item.url && safeURL(item.url, true))
  const links = (project.links || []).filter(link => link.url && safeURL(link.url))
  return `<article class="case-article">
@@ -51,10 +64,9 @@ export function study(project) {
    <dl class="case-meta">${metadata.filter(([, value]) => value).map(([label, value]) =>
     `<div><dt>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
   </div>
-  ${cover ? `<img class="cover case-cover" src="${e(cover)}" alt="${e(project.alt)}" fetchpriority="high">` : ''}
-  ${section('The brief', paragraphs(project.problem))}
-  ${section('Approach', paragraphs(project.solution))}
-  ${section('Tools &amp; technologies', project.stack?.length
+  ${cover ? `<img class="cover case-cover" src="${e(cover)}" alt="${e(hero.alt)}"${dimensions(hero)} fetchpriority="high">` : ''}
+  ${editorialSections || section('The brief', paragraphs(project.problem)) + section('Approach', paragraphs(project.solution))}
+  ${section('Tools & technologies', project.stack?.length
    ? `<ul class="case-tools">${project.stack.map(tool => `<li>${e(tool)}</li>`).join('')}</ul>`
    : '')}
   ${gallery.length ? `<section class="case-gallery">

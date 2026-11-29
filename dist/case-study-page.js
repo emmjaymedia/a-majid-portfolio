@@ -19,6 +19,7 @@ try {
   } else {
     const editorial = bundled.find(item => item.slug === slug)
     const story = {...project}
+    story.editorial = editorial?.editorial
     if (editorial && (!story.description?.trim() || /^Explore the .+ project and its visual presentation\.$/.test(story.description))) {
       story.description = editorial.description
     }

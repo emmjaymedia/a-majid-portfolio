@@ -47,6 +47,16 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .case-section { display: grid; grid-template-columns: minmax(0, .34fr) minmax(0, .66fr); gap: 1rem 2rem; }
 .case-section-body { max-width: 66ch; line-height: 1.65; font-size: clamp(1rem, 1.45vw, 1.2rem); }
 .case-section-body p + p, .case-lead p + p { margin-top: .85em; }
+.case-editorial-images {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: .6rem;
+}
+.case-editorial-images figure:only-child { grid-column: 1 / -1; }
+.case-editorial-images img { display: block; width: 100%; height: auto; border-radius: 7px; }
 .case-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.25rem; margin-top: 1.4rem; }
 .case-gallery figure:only-child { grid-column: 1 / -1; }
 .case-gallery img { max-height: 530px; object-fit: contain; background: var(--panel); }
@@ -63,7 +73,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .case-footer a:first-of-type { font-size: clamp(2rem, 5vw, 5rem); line-height: 1.08; letter-spacing: -.055em; }
 .case-footer .case-footer-brand { display: block; margin-top: 2rem; font-size: .9rem; }
 @media (max-width: 620px) {
-  .case-section, .case-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .case-section, .case-gallery-grid, .case-editorial-images { grid-template-columns: minmax(0, 1fr); }
   .case-meta { gap: .85rem 1.5rem; }
   .case-navigation { align-items: flex-start; }
 }
