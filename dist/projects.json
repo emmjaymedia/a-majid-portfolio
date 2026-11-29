@@ -276,7 +276,7 @@
     "category": "Front-end Development · Astro",
     "year": 2026,
     "cover": "/images/vora-studio-feature.webp",
-    "alt": "VORA Studio hero artwork",
+    "alt": "VORA Studio homepage hero with the VORA STUDIO wordmark over a bronze ribbon",
     "description": "A multi-page studio portfolio built with Astro, TypeScript, and Tailwind CSS. The personal project combines responsive layouts, content-driven project and journal pages, a hero film, and considered motion with reduced-motion support.",
     "problem": "This personal project explores how a studio portfolio can bring together a project archive, editorial writing, and a visual introduction.",
     "solution": "The opening film sets the visual tone. Content-driven project and journal pages give the site a consistent structure, with responsive layouts and reduced-motion support.",
@@ -293,6 +293,45 @@
     ],
     "gallery": [],
     "published": true,
-    "sort_order": 8
+    "sort_order": 8,
+    "editorial": {
+      "hero": {
+        "url": "/images/vora-studio-feature.webp",
+        "alt": "VORA Studio homepage hero with the VORA STUDIO wordmark over a bronze ribbon",
+        "width": 929,
+        "height": 648
+      },
+      "sections": [
+        {
+          "title": "The brief",
+          "text": "VORA Studio is a website for an independent design studio. The homepage needed to establish the studio’s visual identity and give visitors clear routes to its work, services, journal, and enquiry form.",
+          "images": []
+        },
+        {
+          "title": "Art direction and motion",
+          "text": "The opening film pairs a sculptural bronze ribbon with oversized typography. The homepage also offers a pause control for the background film and moving logos, and the site supports reduced-motion preferences.",
+          "images": [
+            [
+              {
+                "url": "/images/vora/hero-film.webp",
+                "alt": "A sculptural bronze ribbon in the VORA Studio opening film",
+                "width": 1672,
+                "height": 941
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Designing the site structure",
+          "text": "The homepage introduces the studio and highlights selected work. Dedicated project pages give each study its own space, while the services, journal, and contact pages let visitors learn about the practice and get in touch.",
+          "images": []
+        },
+        {
+          "title": "Building the experience",
+          "text": "I used Astro content collections to give projects and journal entries a shared structure. TypeScript and Tailwind CSS supported reusable templates and responsive layouts across the site.",
+          "images": []
+        }
+      ]
+    }
   }
 ]
