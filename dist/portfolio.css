@@ -374,3 +374,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 @media (prefers-reduced-motion: reduce) {
   .theme-orb, .portfolio-cursor { transition: none; }
 }
+
+/* Keep the full site previews readable in either Work view. */
+.work-gallery .project-media[href$="=aviway"] { --preview-ratio: calc(2048 / 862); }
+.work-gallery .project-media[href$="=clario"] { --preview-ratio: calc(2048 / 1103); }
+.work-gallery .project-media:is([href$="=aviway"], [href$="=clario"]) {
+  aspect-ratio: auto;
+  max-height: none;
+}
+.work-gallery.is-scroll-view .project-media:is([href$="=aviway"], [href$="=clario"]) {
+  max-width: calc(58vh * var(--preview-ratio));
+  justify-self: center;
+}
+.work-gallery .project-media:is([href$="=aviway"], [href$="=clario"]) img {
+  height: auto;
+  transform: none;
+}
