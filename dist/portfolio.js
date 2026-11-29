@@ -1,0 +1,345 @@
+(() => {
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = matchMedia('(min-width: 761px)');
+  const motionToggle = document.querySelector('.motion-toggle');
+  const themeToggle = document.querySelector('.theme-toggle');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const menu = document.querySelector('.site-menu');
+  const stage = document.querySelector('.hero-stage');
+  const title = stage.querySelector('h1');
+  const canvas = stage.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  const statement = document.querySelector('.hero-statement');
+  const gallery = document.querySelector('.work-gallery');
+  const projectList = gallery.querySelector('.project-list');
+  const preview = gallery.querySelector('.project-stage');
+  const previewImage = preview.querySelector('img');
+  const previewCaption = preview.querySelector('span');
+  const viewToggle = document.querySelector('.view-toggle');
+  const filters = [...document.querySelectorAll('.project-filters button')];
+  const tabs = [...document.querySelectorAll('[data-hat]')];
+  const roles = ['Product Engineer', 'UX Researcher', 'Product Designer', 'Full-stack Developer'];
+  const particles = Array.from({length: 360}, (_, index) => ({
+    angle: index * 2.399963,
+    position: (index + .5) / 360,
+    radius: .45 + index % 5 * .19
+  }));
+
+  let motionPreference = read('portfolio-motion');
+  let motion = false;
+  let activeFilter = 'all';
+  let scrollView = false;
+  let frame = 0;
+  let width = 0;
+  let height = 0;
+  let heroVisible = true;
+  let heroStarted = performance.now();
+  let shownTitle = '';
+  let defaultTitle = ['Product', 'Engineer'];
+  let pointer = null;
+  let statementWords = [];
+  let statementText = '';
+  let dark = false;
+  let activeProject;
+  const enteringObserver = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      delete entry.target.dataset.entering;
+      enteringObserver.unobserve(entry.target);
+    }
+  }, {threshold: .13});
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+
+  function applyTheme(theme) {
+    dark = theme === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#181916' : '#f1f1ed';
+    schedule();
+  }
+
+  function applyMotion() {
+    motion = motionPreference === null ? !reduced.matches : motionPreference === 'on';
+    root.dataset.motion = motion ? 'on' : 'off';
+    motionToggle.setAttribute('aria-pressed', String(motion));
+    heroStarted = performance.now();
+    if (!motion) displayRole(defaultTitle);
+    if (!motion) projectList.querySelectorAll('[data-entering]').forEach(card => delete card.dataset.entering);
+    schedule();
+  }
+
+  function toggleMenu(open) {
+    menu.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function displayRole(lines) {
+    const value = lines.join('\n');
+    if (value === shownTitle) return;
+    shownTitle = value;
+    title.replaceChildren(...lines.map(line => {
+      const span = document.createElement('span');
+      span.textContent = line;
+      return span;
+    }));
+  }
+
+  function animateTitle(now) {
+    const elapsed = now - heroStarted;
+    const index = Math.floor(elapsed / 4100) % roles.length;
+    const lines = index === 0 ? defaultTitle : roles[index].split(' ');
+    const withinRole = elapsed % 4100;
+    const symbols = '·+×░/';
+    if (elapsed < 4100 || withinRole >= 240) {
+      displayRole(lines);
+      return;
+    }
+    const step = Math.floor(withinRole / 45);
+    displayRole(lines.map(line => [...line].map((letter, offset) =>
+      letter === ' ' || offset < line.length * step / 5 ? letter : symbols[(offset + step) % symbols.length]
+    ).join('')));
+  }
+
+  function drawField(time) {
+    if (!context || !width || !height) return;
+    context.clearRect(0, 0, width, height);
+    if (!motion) return;
+    const scale = Math.min(width, height);
+    context.fillStyle = dark ? '#e4c590' : '#a24c34';
+    for (const {angle, position, radius} of particles) {
+      const t = position * Math.PI * 2;
+      const x = width * .52 + Math.cos(t * 2 + time) * width * .24 + Math.cos(angle) * scale * .053;
+      const y = height * .49 + Math.sin(t * 3 - time) * height * .26 + Math.sin(angle) * scale * .051;
+      const distance = pointer ? Math.hypot(pointer.x - x, pointer.y - y) : Infinity;
+      const strength = Math.max(0, 1 - distance / 160);
+      context.globalAlpha = (dark ? .13 : .10) + strength * .44;
+      context.beginPath();
+      context.arc(x + strength * 9 * Math.cos(angle), y + strength * 9 * Math.sin(angle), radius + strength, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.globalAlpha = 1;
+  }
+
+  function sizeField() {
+    if (!context) return;
+    width = stage.clientWidth;
+    height = stage.clientHeight;
+    const ratio = Math.min(devicePixelRatio, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    schedule();
+  }
+
+  function prepareStatement() {
+    const text = statement.textContent;
+    if (text === statementText) return;
+    statementText = text;
+    const walker = document.createTreeWalker(statement, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    statementWords = [];
+    for (const node of nodes) {
+      if (node.parentElement.classList.contains('reveal-word')) {
+        statementWords.push(node.parentElement);
+        continue;
+      }
+      const words = node.textContent.split(/(\s+)/);
+      node.replaceWith(...words.map(word => {
+        if (!word.trim()) return document.createTextNode(word);
+        const span = document.createElement('span');
+        span.className = 'reveal-word';
+        span.textContent = word;
+        statementWords.push(span);
+        return span;
+      }));
+    }
+    schedule();
+  }
+
+  function updateStatement() {
+    const rect = statement.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (innerHeight * .96 - rect.top) / (innerHeight * .32)));
+    statementWords.forEach((word, index) => {
+      const opacity = motion ? Math.min(1, .32 + Math.max(0, progress * statementWords.length - index) * .32) : 1;
+      word.style.opacity = opacity;
+    });
+  }
+
+  function filterProjects(announce = false) {
+    activeProject = null;
+    const cards = [...projectList.children];
+    const matching = cards.filter(card => activeFilter === 'all' || card.dataset.collections.split(' ').includes(activeFilter));
+    const visible = new Set(matching);
+    for (const card of cards) {
+      card.hidden = !visible.has(card);
+      if (motion && enteringObserver && !card.hidden) {
+        card.dataset.entering = '';
+        enteringObserver.observe(card);
+      }
+    }
+    const count = matching.length;
+    const message = count === 0 ? 'No projects in this category yet.' : count + (count === 1 ? ' project' : ' projects');
+    const status = document.querySelector('.project-status');
+    status.classList.toggle('sr-only', count !== 0);
+    if (announce || count === 0) status.textContent = message;
+    applyGalleryView(count > 0);
+    schedule();
+  }
+
+  function applyGalleryView(hasProjects = Boolean(projectList.querySelector('.project:not([hidden])'))) {
+    const enabled = desktop.matches && scrollView && hasProjects;
+    gallery.classList.toggle('is-scroll-view', enabled);
+    preview.hidden = !enabled;
+    viewToggle.setAttribute('aria-pressed', String(enabled));
+    viewToggle.textContent = enabled ? 'Gallery view' : 'Scroll view';
+    schedule();
+  }
+
+  function showProject(card) {
+    if (!card || card === activeProject) return;
+    const image = card.querySelector('img');
+    previewImage.src = image.src;
+    previewCaption.textContent = card.querySelector('h3').textContent;
+    activeProject = card;
+  }
+
+  function updatePreview() {
+    if (preview.hidden) return;
+    const midpoint = innerHeight * .53;
+    let closest;
+    let distance = Infinity;
+    for (const card of projectList.querySelectorAll('.project:not([hidden])')) {
+      const bounds = card.getBoundingClientRect();
+      const offset = Math.abs((bounds.top + bounds.bottom) / 2 - midpoint);
+      if (offset < distance) {
+        closest = card;
+        distance = offset;
+      }
+    }
+    showProject(closest);
+  }
+
+  function render(now) {
+    frame = 0;
+    updateStatement();
+    updatePreview();
+    if (heroVisible || !motion) {
+      if (motion) animateTitle(now);
+      drawField(now / 8500);
+    }
+    if (motion && heroVisible && !document.hidden) schedule();
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  function revealHash() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    const details = target?.closest('details.portfolio-more');
+    if (details && details !== target && !details.open) {
+      details.open = true;
+      target.scrollIntoView();
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    function select(next, focus) {
+      tabs.forEach(item => {
+        const selected = item === next;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+      });
+      if (focus) next.focus();
+    }
+    tab.addEventListener('click', () => select(tab, false));
+    tab.addEventListener('keydown', event => {
+      const targets = {ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1};
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      select(tabs[targets[event.key]], true);
+    });
+  });
+
+  for (const button of filters) {
+    button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+      filterProjects(true);
+    });
+  }
+
+  projectList.addEventListener('focusin', event => {
+    if (!preview.hidden) showProject(event.target.closest('.project'));
+  });
+  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.portfolio-nav')) toggleMenu(false);
+  });
+  menu.addEventListener('click', event => { if (event.target.closest('a')) toggleMenu(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+      toggleMenu(false);
+      menuToggle.focus();
+    }
+  });
+  menuToggle.addEventListener('click', () => toggleMenu(!menu.classList.contains('is-open')));
+  viewToggle.addEventListener('click', () => { scrollView = !scrollView; applyGalleryView(); });
+  themeToggle.addEventListener('click', () => {
+    const theme = dark ? 'light' : 'dark';
+    applyTheme(theme);
+    save('portfolio-theme', theme);
+  });
+  motionToggle.addEventListener('click', () => {
+    motionPreference = motion ? 'off' : 'on';
+    save('portfolio-motion', motionPreference);
+    applyMotion();
+  });
+  stage.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = stage.getBoundingClientRect();
+    pointer = {x: event.clientX - bounds.left, y: event.clientY - bounds.top};
+  });
+  stage.addEventListener('pointerleave', () => { pointer = null; });
+  reduced.addEventListener('change', applyMotion);
+  desktop.addEventListener('change', () => { toggleMenu(false); applyGalleryView(); });
+  addEventListener('scroll', schedule, {passive: true});
+  addEventListener('resize', sizeField);
+  addEventListener('hashchange', revealHash);
+  addEventListener('projectsupdated', () => filterProjects());
+  addEventListener('portfoliocontentupdated', () => {
+    const lines = (title.children.length ? [...title.children].map(line => line.textContent) : title.textContent.split(/\n+/)).map(line => line.trim()).filter(Boolean);
+    if (lines.length) {
+      defaultTitle = lines;
+      title.setAttribute('aria-label', lines.join(' '));
+      shownTitle = '';
+      displayRole(lines);
+    }
+    prepareStatement();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      heroVisible = entries[0].isIntersecting;
+      if (heroVisible) heroStarted = performance.now();
+      schedule();
+    }).observe(stage);
+  }
+
+  applyTheme(read('portfolio-theme'));
+  applyMotion();
+  prepareStatement();
+  filterProjects();
+  sizeField();
+  revealHash();
+})();
