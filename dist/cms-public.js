@@ -1,4 +1,4 @@
-import {projects, escapeHTML as escape, safeURL} from './cms-data.js'
+import {isFeaturedProject, projects, escapeHTML as escape, safeURL} from './cms-data.js'
 
 function collections(category) {
   if (/brand/i.test(category)) return 'brand'
@@ -18,11 +18,9 @@ function projectCard(project) {
   </article>`
 }
 
-const excludedProjects = new Set(['forma', 'zest', 'dalo-crm', 'darlo-crm'])
-
 try {
   const list = await projects()
-  document.querySelector('.project-list').innerHTML = list.filter(project => project.published && !excludedProjects.has(project.slug)).map(projectCard).join('')
+  document.querySelector('.project-list').innerHTML = list.filter(isFeaturedProject).map(projectCard).join('')
   window.dispatchEvent(new Event('projectsupdated'))
 } catch (error) {
   console.error('Using built-in portfolio projects:', error.message)

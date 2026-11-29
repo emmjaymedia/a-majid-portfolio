@@ -7,9 +7,9 @@
     "year": 2026,
     "cover": "/images/81f91eaa-bfa6-4501-871b-86b17746d622.png",
     "alt": "Millo Travel and Tours brand identity displayed over a coastal landscape",
-    "description": "Explore the Millo Travel & Tours project and its visual presentation.",
-    "problem": "",
-    "solution": "",
+    "description": "A visual identity for a travel and tours agency, built around the feeling of being somewhere new.",
+    "problem": "Millo needed an identity that could establish the agency’s name and carry the promise of discovery across its travel promotions.",
+    "solution": "The wordmark is the anchor. Oversized type and destination photography give the campaign a recognizable composition, while tighter layouts carry the same identity into smaller promotional formats.",
     "stack": [],
     "links": [
       {
@@ -17,7 +17,13 @@
         "url": "https://www.behance.net/gallery/251976461/Millo-Travel-and-Tours-Agency"
       }
     ],
-    "gallery": [],
+    "gallery": [
+      {
+        "url": "/images/dbf86f5e-b289-4027-aba6-a38b07853921.png",
+        "alt": "Millo travel campaign featuring branded apparel and promotional typography",
+        "caption": "The visual identity applied to a travel promotion."
+      }
+    ],
     "published": true,
     "sort_order": 0
   },
@@ -29,9 +35,9 @@
     "year": 2026,
     "cover": "/images/ba5df88e-0b1a-486c-b7ee-a64c864cfedb.png",
     "alt": "Nigerian Made brand identity over a portrait of a textile maker",
-    "description": "Explore the Nigerian Made project and its visual presentation.",
-    "problem": "",
-    "solution": "",
+    "description": "A brand and campaign concept that puts Nigerian makers and their work in the foreground.",
+    "problem": "The identity needed to introduce Nigerian Made while making the people behind the products visible.",
+    "solution": "The wordmark sits alongside documentary-style imagery of makers and their craft. Campaign layouts give the photography room to tell the story, with a clear invitation for makers to take part.",
     "stack": [],
     "links": [
       {
@@ -39,7 +45,18 @@
         "url": "https://www.behance.net/gallery/248192995/Nigerian-Made"
       }
     ],
-    "gallery": [],
+    "gallery": [
+      {
+        "url": "/images/about-nigerian-made.png",
+        "alt": "Nigerian Made campaign artwork featuring a maker",
+        "caption": "A campaign application centered on the maker."
+      },
+      {
+        "url": "/images/5fd7f2ce-d8ad-491f-bd2c-0c5f5a49068a.png",
+        "alt": "Nigerian Made social campaign inviting makers to sell their work",
+        "caption": "A social format adapted for maker outreach."
+      }
+    ],
     "published": true,
     "sort_order": 1
   },
@@ -51,9 +68,9 @@
     "year": 2026,
     "cover": "/images/kuwo-feature.png",
     "alt": "Kuwo fintech app branding on two mobile screens",
-    "description": "Explore the Kuwo project and its visual presentation.",
-    "problem": "",
-    "solution": "",
+    "description": "A visual identity and mobile presentation for a fintech product.",
+    "problem": "Kuwo needed an introduction that made the fintech product feel recognizable at mobile scale.",
+    "solution": "The visual direction pairs a bold green palette with a restrained wordmark. The contrasting mobile mockups show how the same identity reads on saturated and neutral surfaces.",
     "stack": [],
     "links": [
       {
@@ -73,9 +90,9 @@
     "year": 2026,
     "cover": "/images/aviway-feature.png",
     "alt": "Aviway private aviation homepage with a jet at dusk",
-    "description": "Explore the Aviway project and its visual presentation.",
-    "problem": "",
-    "solution": "",
+    "description": "A private aviation website concept that introduces the charter experience.",
+    "problem": "The homepage needed to explain the offering quickly and give prospective travelers a clear next step.",
+    "solution": "The hero pairs a direct message and a primary action with photography that establishes the private aviation context. The layout gives the offer priority before visitors move into the rest of the site.",
     "stack": [],
     "links": [
       {
@@ -96,8 +113,8 @@
     "cover": "/images/forma-feature.jpg",
     "alt": "Forma creative studio homepage with bold typography and blue accents",
     "description": "A creative studio website exploring expressive typography, a clear project presentation and responsive frontend interactions.",
-    "problem": "",
-    "solution": "",
+    "problem": "The studio needed a website that could communicate its point of view and provide a clear home for its projects.",
+    "solution": "Expressive type carries the introduction. An understated palette and blue accents create hierarchy across the responsive project presentation.",
     "stack": [],
     "links": [
       {
@@ -118,8 +135,8 @@
     "cover": "/images/zest-feature.jpg",
     "alt": "Zest sparkling drink homepage with a fruit drink can and playful typography",
     "description": "A sparkling drink landing page built around changing flavours, colourful product visuals and responsive interactions.",
-    "problem": "",
-    "solution": "",
+    "problem": "The landing page needed to make the drink and its flavor range immediately recognizable.",
+    "solution": "The experience puts the can at the center of the layout. Color and product imagery shift with the flavor, while a consistent structure keeps the controls familiar.",
     "stack": [],
     "links": [
       {
@@ -140,8 +157,8 @@
     "cover": "/images/clario-feature.jpg",
     "alt": "Clario on-screen assistant homepage with cream background, violet mascot, and Join the waitlist button",
     "description": "A product and website experience introducing an on-screen assistant and inviting visitors to join the waitlist.",
-    "problem": "",
-    "solution": "",
+    "problem": "The landing page introduces an on-screen assistant and gives interested visitors a way to join the waitlist.",
+    "solution": "The opening message describes the immediate benefit in plain language. The mascot and violet accents establish a visual identity, while the waitlist action stays prominent.",
     "stack": [],
     "links": [
       {
@@ -162,8 +179,8 @@
     "cover": "/images/dalo-crm-feature.webp",
     "alt": "Dalo CRM English and Arabic mobile screens for GCC property sales teams on a yellow background",
     "description": "An AI-assisted mobile CRM concept for GCC property sales teams, with English and Arabic interfaces for managing leads, follow-ups and property viewings.",
-    "problem": "",
-    "solution": "",
+    "problem": "Property sales teams need to keep track of leads, follow-ups, and viewings. The concept explores a mobile workflow for teams working in English and Arabic.",
+    "solution": "The design brings lead activity and upcoming tasks into a mobile interface. The two language layouts show how the same workflows can be presented in both directions.",
     "stack": [],
     "links": [
       {
@@ -184,8 +201,8 @@
     "cover": "/images/vora-studio-feature.webp",
     "alt": "VORA Studio hero artwork",
     "description": "A multi-page studio portfolio built with Astro, TypeScript, and Tailwind CSS. The personal project combines responsive layouts, content-driven project and journal pages, a hero film, and considered motion with reduced-motion support.",
-    "problem": "",
-    "solution": "",
+    "problem": "This personal project explores how a studio portfolio can bring together a project archive, editorial writing, and a visual introduction.",
+    "solution": "The opening film sets the visual tone. Content-driven project and journal pages give the site a consistent structure, with responsive layouts and reduced-motion support.",
     "stack": [
       "Astro",
       "TypeScript",

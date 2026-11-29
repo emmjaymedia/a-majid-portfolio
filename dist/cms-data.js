@@ -30,7 +30,41 @@ export async function projects(admin=false) {
  if(!response.ok)throw new Error('Projects could not be loaded.');
  return response.json();
 }
-export function study(p) {
- const e=escapeHTML, para=t=>e(t).replace(/\n/g,'<br>');
- return `<p class="eyebrow">${e(p.category)} · ${e(p.year)}</p><h1>${e(p.title)}</h1><img class="cover" src="${e(safeURL(p.cover,true))}" alt="${e(p.alt)}"><section><h2>Overview</h2><p>${para(p.description)}</p></section>${[['The problem',p.problem],['The solution',p.solution]].filter(([,v])=>v?.trim()).map(([t,v])=>`<section><h2>${t}</h2><p>${para(v)}</p></section>`).join('')}${p.stack?.length?`<section><h2>Tools & technologies</h2><div class="chips">${p.stack.map(t=>`<span>${e(t)}</span>`).join('')}</div></section>`:''}${p.gallery?.map(g=>`<figure><img src="${e(safeURL(g.url,true))}" alt="${e(g.alt)}" loading="lazy">${g.caption?`<figcaption>${e(g.caption)}</figcaption>`:''}</figure>`).join('')||''}<div class="actions">${p.links?.filter(l=>safeURL(l.url)).map(l=>`<a class="button" href="${e(safeURL(l.url))}" target="_blank" rel="noopener noreferrer">${e(l.label)} ↗</a>`).join('')||''}</div>`;
+const excludedProjects = new Set(['forma', 'zest', 'dalo-crm', 'darlo-crm'])
+export const isFeaturedProject = project => project.published && !excludedProjects.has(project.slug)
+
+export function study(project) {
+ const e = escapeHTML
+ const paragraphs = value => (value || '').trim().split(/\n+/).filter(Boolean)
+  .map(line => `<p>${e(line)}</p>`).join('')
+ const section = (title, body) => body
+  ? `<section class="case-section"><h2>${title}</h2><div class="case-section-body">${body}</div></section>`
+  : ''
+ const metadata = [['Discipline', project.category], ['Year', project.year]]
+ const cover = project.cover && safeURL(project.cover, true)
+ const gallery = (project.gallery || []).filter(item => item.url && safeURL(item.url, true))
+ const links = (project.links || []).filter(link => link.url && safeURL(link.url))
+ return `<article class="case-article">
+  <div class="case-intro">
+   <h1>${e(project.title)}</h1>
+   <div class="case-lead">${paragraphs(project.description)}</div>
+   <dl class="case-meta">${metadata.filter(([, value]) => value).map(([label, value]) =>
+    `<div><dt>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
+  </div>
+  ${cover ? `<img class="cover case-cover" src="${e(cover)}" alt="${e(project.alt)}" fetchpriority="high">` : ''}
+  ${section('The brief', paragraphs(project.problem))}
+  ${section('Approach', paragraphs(project.solution))}
+  ${section('Tools &amp; technologies', project.stack?.length
+   ? `<ul class="case-tools">${project.stack.map(tool => `<li>${e(tool)}</li>`).join('')}</ul>`
+   : '')}
+  ${gallery.length ? `<section class="case-gallery">
+   <h2>Project details</h2>
+   <div class="case-gallery-grid">${gallery.map(item => `<figure>
+    <img src="${e(safeURL(item.url, true))}" alt="${e(item.alt)}" loading="lazy" decoding="async">
+    ${item.caption ? `<figcaption>${e(item.caption)}</figcaption>` : ''}
+   </figure>`).join('')}</div>
+  </section>` : ''}
+  ${section('Explore the project', links.length ? `<div class="case-links">${links.map(link =>
+   `<a href="${e(safeURL(link.url))}" target="_blank" rel="noopener noreferrer">${e(link.label)}</a>`).join('')}</div>` : '')}
+ </article>`
 }

@@ -1,4 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project case study — A. Majid</title><link rel="stylesheet" href="/cms.css"></head><body class="study"><header><a href="/#projects">← All projects</a><a href="/">A. Majid</a></header><main id="study" aria-live="polite"><p>Loading project…</p></main><footer>Have a project in mind? <a href="/#contact">Let’s talk ↗</a></footer><script type="module">
-import {projects,study} from '/cms-data.js';
-const root=document.querySelector('#study');try{const slug=new URLSearchParams(location.search).get('slug') || decodeURIComponent(location.pathname.split('/').filter(Boolean).pop());const p=(await projects()).find(p=>p.slug===slug&&p.published);if(!p){document.title='Project not found — A. Majid';root.innerHTML='<h1>Project not found</h1><p>This project may have moved or is not published yet.</p><a href="/#projects">Back to projects</a>';}else{document.title=p.title+' — A. Majid';root.innerHTML=study(p);}}catch{root.innerHTML='<h1>Unable to load this project</h1><p>Please refresh the page or try again later.</p>';}
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191816">
+  <title>Project case study — A. Majid</title>
+  <link rel="stylesheet" href="/case-study.css">
+</head>
+<body class="case-page">
+  <a class="case-skip" href="#study">Skip to case study</a>
+  <header class="case-header case-shell">
+    <a class="case-brand" href="/">A. Majid</a>
+    <nav aria-label="Main navigation">
+      <a href="/#projects">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="study" class="case-shell">
+    <a class="case-back" href="/#projects">← All projects</a>
+    <div id="case-content" aria-busy="true">
+      <p role="status">Loading project…</p>
+    </div>
+    <nav class="case-navigation" aria-label="Case studies" hidden>
+      <a class="case-back" href="/#projects">← All projects</a>
+      <a class="case-next"><span>Next project</span><strong></strong></a>
+    </nav>
+  </main>
+  <footer class="case-footer">
+    <div class="case-shell">
+      <p>Have a project in mind?</p>
+      <a href="/#contact">Let’s build something.</a>
+      <a class="case-footer-brand" href="/">A. Majid</a>
+    </div>
+  </footer>
+  <script type="module" src="/case-study-page.js"></script>
+</body>
+</html>
