@@ -14,7 +14,8 @@
   const projectList = gallery.querySelector('.project-list');
   const projectProgress = gallery.querySelector('.project-progress');
   const projectPin = gallery.querySelector('.project-pin');
-  const projectWindow = gallery.querySelector('.project-window');
+  const projectHeading = projectPin.querySelector('.project-pin-heading');
+  const projectCount = projectHeading.querySelector('span');
   const viewToggle = document.querySelector('.view-toggle');
   const filters = [...document.querySelectorAll('.project-filters button')];
   const tabs = [...document.querySelectorAll('[data-hat]')];
@@ -28,7 +29,7 @@
 
   let motion = false;
   let activeFilter = 'all';
-  let scrollView = false;
+  let scrollView = true;
   let frame = 0;
   let width = 0;
   let height = 0;
@@ -200,9 +201,9 @@
     const enabled = desktop.matches && scrollView && hasProjects;
     gallery.classList.toggle('is-scroll-view', enabled);
     projectProgress.hidden = !enabled;
+    projectHeading.hidden = !enabled;
     gallery.style.setProperty('--project-steps', Math.max(0, visibleProjects.length - 1));
     if (!enabled) {
-      projectList.style.removeProperty('transform');
       for (const card of projectList.children) card.inert = false;
       activeProject = null;
     }
@@ -237,10 +238,21 @@
     const fraction = travel > 0 ? Math.max(0, Math.min(1, -gallery.getBoundingClientRect().top / travel)) : 0;
     const slide = fraction * (visibleProjects.length - 1);
     const closest = Math.round(slide);
-    const offset = (motion ? slide : closest) * projectWindow.clientHeight;
-    projectList.style.transform = 'translateY(' + -offset + 'px)';
+    const outgoing = Math.floor(slide);
+    const blend = Math.max(0, Math.min(1, (slide - outgoing - .36) / .28));
+    visibleProjects.forEach((card, index) => {
+      let opacity = Number(index === closest);
+      if (motion) {
+        opacity = index === outgoing ? 1 - blend : index === outgoing + 1 ? blend : 0;
+      }
+      card.style.setProperty('--slide-opacity', opacity);
+      card.style.setProperty('--slide-blur', (1 - opacity) * 8 + 'px');
+      card.style.setProperty('--slide-visibility', opacity > 0 ? 'visible' : 'hidden');
+      projectProgress.children[index].style.setProperty('--project-fill', Math.max(0, Math.min(1, slide - index + .5)) * 100 + '%');
+    });
     if (closest === activeProject) return;
     activeProject = closest;
+    projectCount.textContent = String(closest + 1).padStart(2, '0') + ' / ' + String(visibleProjects.length).padStart(2, '0');
     visibleProjects.forEach((card, index) => {
       if (index !== closest && card.contains(document.activeElement)) {
         projectProgress.children[closest].focus({preventScroll: true});
