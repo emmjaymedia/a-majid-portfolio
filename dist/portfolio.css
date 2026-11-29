@@ -241,10 +241,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 .expertise .hat-side { border-top: 1px solid var(--line); padding-top: 14px; }
 .expertise .proof { display: none; }
 .expertise .eyebrow { color: var(--muted); margin-bottom: 14px; }
-.portfolio-more { border-block: 1px solid var(--line); padding-block: 8px; }
-.portfolio-more > summary { padding: 15px 0; cursor: pointer; }
-.portfolio-more > .wrap { width: 100%; }
-.portfolio-more .motion-project { width: min(840px, 100%); margin: 35px auto 0; }
 .contact {
   --contact-ink: #060606;
   padding: clamp(75px, 14vw, 185px) 0 24px;
@@ -309,8 +305,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 }
 .hero { background: var(--bg); border-radius: 0; padding-bottom: 0; }
 .contact { margin-top: 0; }
-.extra-profile { padding-top: 28px; }
-.extra-profile .work-ribbon { display: block; margin: 32px 0; transform: none; }
 
 .site-menu .theme-toggle {
   position: relative;

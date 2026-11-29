@@ -280,16 +280,6 @@
     if (!frame) frame = requestAnimationFrame(render);
   }
 
-  function revealHash() {
-    const id = location.hash.slice(1);
-    const target = document.getElementById(id);
-    const details = target?.closest('details.portfolio-more');
-    if (details && details !== target && !details.open) {
-      details.open = true;
-      target.scrollIntoView();
-    }
-  }
-
   tabs.forEach((tab, index) => {
     function select(next, focus) {
       tabs.forEach(item => {
@@ -367,7 +357,6 @@
   desktop.addEventListener('change', () => { toggleMenu(false); applyGalleryView(); });
   addEventListener('scroll', schedule, {passive: true});
   addEventListener('resize', sizeField);
-  addEventListener('hashchange', revealHash);
   addEventListener('projectsupdated', () => filterProjects());
   addEventListener('portfoliocontentupdated', () => {
     const lines = (title.children.length ? [...title.children].map(line => line.textContent) : title.textContent.split(/\n+/)).map(line => line.trim()).filter(Boolean);
@@ -392,5 +381,4 @@
   prepareStatement();
   filterProjects();
   sizeField();
-  revealHash();
 })();

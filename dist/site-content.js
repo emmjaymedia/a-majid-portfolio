@@ -18,6 +18,6 @@ export function applyContent(content,doc=document){
  else if(kind==='links')el.innerHTML=content[key].filter(l=>safeURL(l.url)).map(l=>`<a href="${e(safeURL(l.url))}" target="_blank" rel="noopener noreferrer">${e(l.label)}</a>`).join('<span aria-hidden="true">·</span>');
  else{const group=el.querySelector('.ribbon-group,.about-group');group.innerHTML=content[key].filter(i=>safeURL(i.url,true)).map(i=>`<div class="${key==='heroImages'?'ribbon-tile':'about-tile'}"><img src="${e(safeURL(i.url,true))}" alt="${e(i.alt)}" loading="lazy" decoding="async"></div>`).join('');const track=group.parentElement;[...track.children].slice(1).forEach(n=>n.remove());if(group.children.length){const copy=group.cloneNode(true);copy.setAttribute('aria-hidden','true');track.append(copy);}el.scrollLeft=0;}
  }
- for(const selector of ['.hero-actions > a','.contact-button']){const el=doc.querySelector(selector);if(!el.textContent.trim())el.hidden=true;else el.setAttribute('aria-label',el.textContent+(el.target==='_blank'?' (opens in a new tab)':''));}
+ for(const selector of ['.hero-actions > a','.contact-button']){const el=doc.querySelector(selector);if(!el)continue;if(!el.textContent.trim())el.hidden=true;else el.setAttribute('aria-label',el.textContent+(el.target==='_blank'?' (opens in a new tab)':''));}
  for(const [key,selector] of [['showAbout','#about'],['showProjects','#projects'],['showContact','#contact']])if(typeof content[key]==='boolean')doc.querySelector(selector).hidden=!content[key];
 }
