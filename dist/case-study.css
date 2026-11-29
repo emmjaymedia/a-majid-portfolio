@@ -75,3 +75,14 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   .case-meta { gap: .85rem 1.5rem; }
   .case-navigation { align-items: flex-start; }
 }
+.case-live-preview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: .75rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.case-live-preview a { text-decoration: underline; text-underline-offset: .2em; }
+.case-live-preview iframe { height: clamp(420px, 72svh, 760px); background: #faf6ea; }

@@ -64,7 +64,14 @@ export function study(project) {
    <dl class="case-meta">${metadata.filter(([, value]) => value).map(([label, value]) =>
     `<div><dt>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
   </div>
-  ${cover ? `<img class="cover case-cover" src="${e(cover)}" alt="${e(hero.alt)}"${dimensions(hero)} fetchpriority="high">` : ''}
+  ${project.slug === 'clario' ? `<figure class="case-live-preview">
+   <figcaption>
+    <span>Live preview. Scroll inside to try the walkthrough.</span>
+    <a href="https://www.clario.click/home" target="_blank" rel="noopener noreferrer">Open Clario in a new tab</a>
+   </figcaption>
+   <iframe class="case-cover" src="https://www.clario.click/home" title="Interactive Clario website preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </figure>` : 
+   cover ? `<img class="cover case-cover" src="${e(cover)}" alt="${e(hero.alt)}"${dimensions(hero)} fetchpriority="high">` : ''}
   ${editorialSections || section('The brief', paragraphs(project.problem)) + section('Approach', paragraphs(project.solution))}
   ${section('Tools & technologies', project.stack?.length
    ? `<ul class="case-tools">${project.stack.map(tool => `<li>${e(tool)}</li>`).join('')}</ul>`
