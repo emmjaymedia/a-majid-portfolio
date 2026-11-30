@@ -90,9 +90,9 @@ export const projects: Project[] = [
       "alt": "Blue and pink petals against a lilac backdrop"
     },
     "thumbnail": {
-      "src": "/media/beyond-the-screen-thumbnail.jpg",
-      "width": 1120,
-      "height": 1120,
+      "src": "/media/beyond-the-screen-ipad-pro.webp",
+      "width": 2048,
+      "height": 1536,
       "alt": ""
     },
     "gallery": [
