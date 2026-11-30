@@ -5,6 +5,8 @@ export type Project = {
   title: string;
   tags: string[];
   client: string;
+  services?: string[];
+  onlineUrl?: string;
   year: string;
   description: string[];
   cover: Media;
@@ -22,10 +24,13 @@ export const projects: Project[] = [
       "Design",
       "Development"
     ],
-    "client": "VORA Studio",
+    "client": "Astro Template",
+    "services": ["Studios"],
+    "onlineUrl": "https://vora-studio-sable.vercel.app/",
     "year": "2026",
     "description": [
-      "A digital studio website presented in an iPad mockup, featuring VORA Studio’s warm metallic imagery and oversized typography."
+      "I designed and built a website for VORA Studio, an independent creative studio working across digital experiences, brand systems, creative strategy, and motion. The goal was to give the studio a distinct online identity and make it easy for prospective clients to understand its services, explore its work, and get in touch.",
+      "I paired oversized typography with warm metallic imagery to give the homepage a strong visual identity. The project pages give the work room to speak, while the journal offers a look at the thinking behind it. Together, they show how VORA Studio approaches a project from strategy through design and development."
     ],
     "cover": {
       "src": "/media/vora-studio-work.webp",
@@ -39,7 +44,26 @@ export const projects: Project[] = [
       "height": 1536,
       "alt": ""
     },
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/media/vora-journal-identity.webp",
+        "width": 1432,
+        "height": 1520,
+        "alt": "VORA Studio journal card titled Building identity beyond the logo"
+      },
+      {
+        "src": "/media/vora-journal-studio.webp",
+        "width": 1436,
+        "height": 1534,
+        "alt": "VORA Studio journal card titled Small teams, clearer decisions"
+      },
+      {
+        "src": "/media/vora-testimonials.webp",
+        "width": 2048,
+        "height": 1092,
+        "alt": "VORA Studio’s sample testimonials section, labeled as fictional and illustrative"
+      }
+    ],
     "related": [
       "millo",
       "nigerian-made"
