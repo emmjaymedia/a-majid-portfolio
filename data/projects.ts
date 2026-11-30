@@ -107,7 +107,7 @@ export const projects: Project[] = [
     "slug": "movango",
     "title": "Movango",
     "tags": [
-      "Design"
+      "Product Design"
     ],
     "client": "Movango",
     "year": "2025",
@@ -121,9 +121,9 @@ export const projects: Project[] = [
       "alt": "A three-sided logistics platform connecting customers, drivers, and vehicle owners in one delivery experience."
     },
     "thumbnail": {
-      "src": "/media/movango-work.webp",
+      "src": "/media/movango-product-design.webp",
       "width": 2048,
-      "height": 1322,
+      "height": 1790,
       "alt": ""
     },
     "gallery": [],
@@ -131,7 +131,7 @@ export const projects: Project[] = [
       "coinn",
       "kuwo"
     ],
-    "thumbnailBackground": "linear-gradient(#ff5d26, #ff5d26)"
+    "thumbnailBackground": "#ff5d26"
   },
   {
     "slug": "coinn",

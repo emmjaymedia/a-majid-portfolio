@@ -79,7 +79,7 @@ export function connectViewportDistortion() {
 }
 
 function mountRenderer(): (() => void) | undefined {
-  const nodes = document.querySelectorAll<HTMLElement>('.project-card-link, .media, .profile-panel, .project-overview, .bio-copy');
+  const nodes = document.querySelectorAll<HTMLElement>('.project-card-link:not([data-image-fit=contain]), .media, .profile-panel, .project-overview, .bio-copy');
   if (!nodes.length) return;
   const canvas = document.createElement('canvas');
   canvas.className = 'viewport-distortion';

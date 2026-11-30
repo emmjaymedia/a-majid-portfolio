@@ -8,7 +8,7 @@ export function ProjectCard({ project, priority = false, nested = false }: { pro
 
   return (
     <article className={priority ? "project-card card-load" : "project-card"} data-reveal="card">
-      <Link href={`/projects/${project.slug}`} className="project-card-link">
+      <Link href={`/projects/${project.slug}`} className="project-card-link" data-image-fit={project.thumbnailBackground ? "contain" : undefined}>
         <div className="card-image" style={{ background: project.thumbnailBackground }}>
           <Image {...project.thumbnail} style={project.thumbnailBackground ? { objectFit: "contain" } : undefined} sizes="(max-width: 809px) 95vw, (max-width: 1199px) 50vw, 45vw" preload={priority} />
         </div>
