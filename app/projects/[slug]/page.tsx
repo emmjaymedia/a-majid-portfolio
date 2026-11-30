@@ -33,7 +33,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <>
       <ProjectHero project={project} />
       <ProjectOverview project={project} />
-      <ProjectGallery images={project.gallery} />
+      {project.gallery.length > 0 && <ProjectGallery images={project.gallery} />}
       <ProjectGrid projects={related} heading={projectLabels.more} />
     </>
   );

@@ -9,333 +9,187 @@ export type Project = {
   description: string[];
   cover: Media;
   thumbnail: Media;
+  thumbnailBackground?: string;
   gallery: Media[];
   related: string[];
 };
 
 export const projects: Project[] = [
   {
-    "slug": "syndicate",
-    "title": "Syndicate",
-    "tags": [
-      "Branding",
-      "Design"
-    ],
-    "client": "Syndicate",
-    "year": "2026",
-    "description": [
-      "Tasked with revamping the branding and corporate website for Syndicate, a forward-thinking creative agency, our team delved deep into their ethos, distilling their essence into a kaleidoscope of colors, shapes, and narratives.",
-      "Seamlessly blending innovative design with user-centric functionality, we transformed their online presence into an immersive journey, reflecting their diverse talents and imaginative approach. From the fluidity of the logo to the intricacies of the interface, every element was meticulously crafted, resulting in a captivating showcase of Syndicate creativity and our studio’s design finesse."
-    ],
-    "cover": {
-      "src": "/media/syndicate-cover.jpg",
-      "width": 1920,
-      "height": 1080,
-      "alt": "Model in a navy gradient shirt"
-    },
-    "thumbnail": {
-      "src": "/media/syndicate-thumbnail.jpg",
-      "width": 1088,
-      "height": 1088,
-      "alt": ""
-    },
-    "gallery": [
-      {
-        "src": "/media/syndicate-1.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "Model in a purple gradient shirt"
-      },
-      {
-        "src": "/media/syndicate-2.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "Model in a green gradient shirt"
-      },
-      {
-        "src": "/media/syndicate-3.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "Model in a purple shirt against a dark backdrop"
-      },
-      {
-        "src": "/media/syndicate-4.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "Model in a blue-and-white gradient shirt"
-      }
-    ],
-    "related": [
-      "beyond-the-screen",
-      "machine-s-children"
-    ]
-  },
-  {
-    "slug": "beyond-the-screen",
-    "title": "Beyond the Screen",
+    "slug": "vora-studio",
+    "title": "VORA Studio",
     "tags": [
       "Design",
       "Development"
     ],
-    "client": "Beyond the Screen",
+    "client": "VORA Studio",
     "year": "2026",
     "description": [
-      "Tasked with revamping the branding and corporate website for Beyond the Screen, a forward-thinking creative agency, our team delved deep into their ethos, distilling their essence into a kaleidoscope of colors, shapes, and narratives.",
-      "Seamlessly blending innovative design with user-centric functionality, we transformed their online presence into an immersive journey, reflecting their diverse talents and imaginative approach. From the fluidity of the logo to the intricacies of the interface, every element was meticulously crafted, resulting in a captivating showcase of Beyond the Screen creativity and our studio’s design finesse."
+      "A digital studio website presented in an iPad mockup, featuring VORA Studio’s warm metallic imagery and oversized typography."
     ],
     "cover": {
-      "src": "/media/beyond-the-screen-cover.jpg",
-      "width": 1920,
-      "height": 1080,
-      "alt": "Blue and pink petals against a lilac backdrop"
+      "src": "/media/vora-studio-work.webp",
+      "width": 2048,
+      "height": 1536,
+      "alt": "A digital studio website presented in an iPad mockup, featuring VORA Studio’s warm metallic imagery and oversized typography."
     },
     "thumbnail": {
-      "src": "/media/beyond-the-screen-ipad-pro.webp",
+      "src": "/media/vora-studio-work.webp",
       "width": 2048,
       "height": 1536,
       "alt": ""
     },
-    "gallery": [
-      {
-        "src": "/media/beyond-the-screen-1.jpg",
-        "width": 1980,
-        "height": 1080,
-        "alt": "Open iridescent flower facing forward"
-      },
-      {
-        "src": "/media/beyond-the-screen-2.jpg",
-        "width": 1980,
-        "height": 1080,
-        "alt": "Close side view of translucent blue petals"
-      },
-      {
-        "src": "/media/beyond-the-screen-3.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "Iridescent flower seen from below"
-      },
-      {
-        "src": "/media/beyond-the-screen-cover.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": ""
-      }
-    ],
+    "gallery": [],
     "related": [
-      "syndicate",
-      "machine-s-children"
+      "millo",
+      "nigerian-made"
     ]
   },
   {
-    "slug": "machine-s-children",
-    "title": "Machine’s Children",
+    "slug": "millo",
+    "title": "Millo",
+    "tags": [
+      "Design"
+    ],
+    "client": "Millo",
+    "year": "",
+    "description": [
+      "A travel website concept with a landscape-led landing page and a bold Millo wordmark."
+    ],
+    "cover": {
+      "src": "/media/millo-work.webp",
+      "width": 2048,
+      "height": 1536,
+      "alt": "A travel website concept with a landscape-led landing page and a bold Millo wordmark."
+    },
+    "thumbnail": {
+      "src": "/media/millo-work.webp",
+      "width": 2048,
+      "height": 1536,
+      "alt": ""
+    },
+    "gallery": [],
+    "related": [
+      "nigerian-made",
+      "movango"
+    ]
+  },
+  {
+    "slug": "nigerian-made",
+    "title": "Nigerian Made",
+    "tags": [
+      "Branding"
+    ],
+    "client": "Nigerian Made",
+    "year": "",
+    "description": [
+      "An outdoor campaign promoting handmade bags on Nigerian Made, shown in a street-side billboard mockup."
+    ],
+    "cover": {
+      "src": "/media/nigerian-made-work.webp",
+      "width": 2048,
+      "height": 1102,
+      "alt": "An outdoor campaign promoting handmade bags on Nigerian Made, shown in a street-side billboard mockup."
+    },
+    "thumbnail": {
+      "src": "/media/nigerian-made-work.webp",
+      "width": 2048,
+      "height": 1102,
+      "alt": ""
+    },
+    "gallery": [],
+    "related": [
+      "movango",
+      "coinn"
+    ]
+  },
+  {
+    "slug": "movango",
+    "title": "Movango",
+    "tags": [
+      "Design"
+    ],
+    "client": "Movango",
+    "year": "2025",
+    "description": [
+      "A three-sided logistics platform connecting customers, drivers, and vehicle owners in one delivery experience."
+    ],
+    "cover": {
+      "src": "/media/movango-work.webp",
+      "width": 2048,
+      "height": 1322,
+      "alt": "A three-sided logistics platform connecting customers, drivers, and vehicle owners in one delivery experience."
+    },
+    "thumbnail": {
+      "src": "/media/movango-work.webp",
+      "width": 2048,
+      "height": 1322,
+      "alt": ""
+    },
+    "gallery": [],
+    "related": [
+      "coinn",
+      "kuwo"
+    ],
+    "thumbnailBackground": "linear-gradient(#ff5d26, #ff5d26)"
+  },
+  {
+    "slug": "coinn",
+    "title": "Coinn",
+    "tags": [
+      "Branding"
+    ],
+    "client": "Coinn",
+    "year": "",
+    "description": [
+      "A brand identity featuring a stacked-coin symbol and a white wordmark on a deep blue and purple background."
+    ],
+    "cover": {
+      "src": "/media/coinn-work.webp",
+      "width": 1638,
+      "height": 2048,
+      "alt": "A brand identity featuring a stacked-coin symbol and a white wordmark on a deep blue and purple background."
+    },
+    "thumbnail": {
+      "src": "/media/coinn-work.webp",
+      "width": 1638,
+      "height": 2048,
+      "alt": ""
+    },
+    "gallery": [],
+    "related": [
+      "kuwo",
+      "vora-studio"
+    ]
+  },
+  {
+    "slug": "kuwo",
+    "title": "Kuwo",
     "tags": [
       "Branding",
       "Design"
     ],
-    "client": "Machine’s Children",
-    "year": "2026",
+    "client": "Kuwo",
+    "year": "",
     "description": [
-      "Tasked with revamping the branding and corporate website for Machine’s Children, a forward-thinking creative agency, our team delved deep into their ethos, distilling their essence into a kaleidoscope of colors, shapes, and narratives.",
-      "Seamlessly blending innovative design with user-centric functionality, we transformed their online presence into an immersive journey, reflecting their diverse talents and imaginative approach. From the fluidity of the logo to the intricacies of the interface, every element was meticulously crafted, resulting in a captivating showcase of Machine’s Children creativity and our studio’s design finesse."
+      "A green and white visual identity shown across two mobile splash screens."
     ],
     "cover": {
-      "src": "/media/machine-s-children-cover.jpg",
-      "width": 1920,
-      "height": 1080,
-      "alt": "A helmeted rider facing forward on a dirt bike at sunset"
+      "src": "/media/kuwo-work.webp",
+      "width": 2048,
+      "height": 1467,
+      "alt": "A green and white visual identity shown across two mobile splash screens."
     },
     "thumbnail": {
-      "src": "/media/machine-s-children-thumbnail.jpg",
-      "width": 1120,
-      "height": 1120,
+      "src": "/media/kuwo-work.webp",
+      "width": 2048,
+      "height": 1467,
       "alt": ""
     },
-    "gallery": [
-      {
-        "src": "/media/machine-s-children-1.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "A rider astride a dirt bike on a desert track"
-      },
-      {
-        "src": "/media/machine-s-children-2.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "Parked dirt bike at sunset"
-      },
-      {
-        "src": "/media/machine-s-children-3.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "A side view of a helmeted rider and dirt bike"
-      },
-      {
-        "src": "/media/machine-s-children-cover.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": ""
-      }
-    ],
+    "gallery": [],
     "related": [
-      "syndicate",
-      "beyond-the-screen"
-    ]
-  },
-  {
-    "slug": "medium-scene",
-    "title": "Medium Scene",
-    "tags": [
-      "Branding",
-      "Design"
-    ],
-    "client": "Medium Scene",
-    "year": "2026",
-    "description": [
-      "Tasked with revamping the branding and corporate website for Medium Scene, a forward-thinking creative agency, our team delved deep into their ethos, distilling their essence into a kaleidoscope of colors, shapes, and narratives.",
-      "Seamlessly blending innovative design with user-centric functionality, we transformed their online presence into an immersive journey, reflecting their diverse talents and imaginative approach. From the fluidity of the logo to the intricacies of the interface, every element was meticulously crafted, resulting in a captivating showcase of Medium Scene creativity and our studio’s design finesse."
-    ],
-    "cover": {
-      "src": "/media/medium-scene-cover.jpg",
-      "width": 1920,
-      "height": 1200,
-      "alt": "A color-block jacket surrounded by flowers, seen from behind"
-    },
-    "thumbnail": {
-      "src": "/media/medium-scene-thumbnail.jpg",
-      "width": 1120,
-      "height": 1120,
-      "alt": ""
-    },
-    "gallery": [
-      {
-        "src": "/media/medium-scene-1.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "A model in profile beside yellow flowers"
-      },
-      {
-        "src": "/media/medium-scene-2.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "A front-facing model holding colorful flowers"
-      },
-      {
-        "src": "/media/medium-scene-cover.jpg",
-        "width": 1920,
-        "height": 1200,
-        "alt": ""
-      }
-    ],
-    "related": [
-      "syndicate",
-      "beyond-the-screen"
-    ]
-  },
-  {
-    "slug": "kaleidoscope",
-    "title": "Kaleidoscope",
-    "tags": [
-      "Design",
-      "Development"
-    ],
-    "client": "Kaleidoscope",
-    "year": "2025",
-    "description": [
-      "Tasked with revamping the branding and corporate website for Kaleidoscope, a forward-thinking creative agency, our team delved deep into their ethos, distilling their essence into a kaleidoscope of colors, shapes, and narratives.",
-      "Seamlessly blending innovative design with user-centric functionality, we transformed their online presence into an immersive journey, reflecting their diverse talents and imaginative approach. From the fluidity of the logo to the intricacies of the interface, every element was meticulously crafted, resulting in a captivating showcase of Kaleidoscope creativity and our studio’s design finesse."
-    ],
-    "cover": {
-      "src": "/media/kaleidoscope-cover.jpg",
-      "width": 1920,
-      "height": 1080,
-      "alt": "A person in red amid flowing red fabric"
-    },
-    "thumbnail": {
-      "src": "/media/kaleidoscope-thumbnail.jpg",
-      "width": 1920,
-      "height": 953,
-      "alt": ""
-    },
-    "gallery": [
-      {
-        "src": "/media/kaleidoscope-1.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "Side view of a person standing between walls of red fabric"
-      },
-      {
-        "src": "/media/kaleidoscope-2.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "A person walking away through red fabric"
-      },
-      {
-        "src": "/media/kaleidoscope-cover.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": ""
-      }
-    ],
-    "related": [
-      "syndicate",
-      "beyond-the-screen"
-    ]
-  },
-  {
-    "slug": "camera-rx",
-    "title": "Camera RX",
-    "tags": [
-      "Branding",
-      "Development"
-    ],
-    "client": "Resonance",
-    "year": "2025",
-    "description": [
-      "Tasked with revamping the branding and corporate website for Camera RX, a forward-thinking creative agency, our team delved deep into their ethos, distilling their essence into a kaleidoscope of colors, shapes, and narratives.",
-      "Seamlessly blending innovative design with user-centric functionality, we transformed their online presence into an immersive journey, reflecting their diverse talents and imaginative approach. From the fluidity of the logo to the intricacies of the interface, every element was meticulously crafted, resulting in a captivating showcase of Camera RX creativity and our studio’s design finesse."
-    ],
-    "cover": {
-      "src": "/media/camera-rx-cover.jpg",
-      "width": 1920,
-      "height": 1080,
-      "alt": "A camera on a dark stone plinth"
-    },
-    "thumbnail": {
-      "src": "/media/camera-rx-thumbnail.jpg",
-      "width": 1120,
-      "height": 1120,
-      "alt": ""
-    },
-    "gallery": [
-      {
-        "src": "/media/camera-rx-1.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "A black visor on a textured plinth"
-      },
-      {
-        "src": "/media/camera-rx-2.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "Sunglasses on a textured plinth"
-      },
-      {
-        "src": "/media/camera-rx-3.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "A pair of speakers in directional light"
-      },
-      {
-        "src": "/media/camera-rx-4.jpg",
-        "width": 1920,
-        "height": 1080,
-        "alt": "A laptop on a black plinth"
-      }
-    ],
-    "related": [
-      "syndicate",
-      "beyond-the-screen"
+      "vora-studio",
+      "millo"
     ]
   }
 ];

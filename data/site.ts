@@ -107,7 +107,5 @@ export const projectLabels = {
   client: "Client",
   services: "Services",
   year: "Year",
-  online: "View online",
-  onlineHref: "https://framer.link/CxdtHWB",
   more: "More Projects",
 };
