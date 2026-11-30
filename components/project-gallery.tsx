@@ -10,7 +10,7 @@ export function ProjectGallery({ images }: { images: Media[] }) {
     <section className="project-gallery" aria-label="Project gallery">
       <div className="gallery-pair">
         {pair.map((item) => (
-          <div key={item.src} className="media media-scroll" data-reveal>
+          <div key={item.src} className="media media-scroll" style={item.width > item.height ? { aspectRatio: "16 / 9" } : undefined} data-reveal>
             <Image {...item} sizes="(max-width: 809px) 96vw, 45vw" />
           </div>
         ))}

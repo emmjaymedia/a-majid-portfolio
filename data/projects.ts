@@ -75,16 +75,19 @@ export const projects: Project[] = [
     "tags": [
       "Brand Design"
     ],
-    "client": "Millo",
-    "year": "",
+    "client": "Indices Studios",
+    "services": ["Brand Design"],
+    "onlineUrl": "https://www.behance.net/gallery/251976461/Millo-Travel-and-Tours-Agency",
+    "year": "2026",
     "description": [
-      "A travel website concept with a landscape-led landing page and a bold Millo wordmark."
+      "Millo Travels and Tour Agency was created as a modern travel brand designed to make exploration feel seamless, exciting, and deeply personal. It positions itself as a trusted travel partner, helping people experience the world through adventure, relaxation, and cultural discovery.",
+      "The goal was to build a brand identity that captures the emotion of travel while communicating professionalism, trust, and accessibility. From the beginning, the intention was to create a brand that inspires movement, curiosity, and unforgettable experiences."
     ],
     "cover": {
-      "src": "/media/millo-work.webp",
+      "src": "/media/millo-case-hero.webp",
       "width": 2048,
-      "height": 1536,
-      "alt": "A travel website concept with a landscape-led landing page and a bold Millo wordmark."
+      "height": 1062,
+      "alt": "Millo wordmark over a traveler overlooking a bay"
     },
     "thumbnail": {
       "src": "/media/millo-brand-design.webp",
@@ -93,7 +96,26 @@ export const projects: Project[] = [
       "alt": ""
     },
     "thumbnailBackground": "#e3e3e1",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/media/millo-case-billboard.webp",
+        "width": 2048,
+        "height": 1065,
+        "alt": "Millo’s From Dreams to Destinations billboard"
+      },
+      {
+        "src": "/media/millo-case-stationery.webp",
+        "width": 2048,
+        "height": 1110,
+        "alt": "Millo branded folder with orange and yellow graphics"
+      },
+      {
+        "src": "/media/millo-case-apparel.webp",
+        "width": 2048,
+        "height": 1110,
+        "alt": "Millo branded T-shirt and bucket hats"
+      }
+    ],
     "related": [
       "nigerian-made",
       "movango"
