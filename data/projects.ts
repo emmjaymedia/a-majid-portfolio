@@ -49,7 +49,7 @@ export const projects: Project[] = [
     "slug": "millo",
     "title": "Millo",
     "tags": [
-      "Design"
+      "Brand Design"
     ],
     "client": "Millo",
     "year": "",
@@ -63,11 +63,12 @@ export const projects: Project[] = [
       "alt": "A travel website concept with a landscape-led landing page and a bold Millo wordmark."
     },
     "thumbnail": {
-      "src": "/media/millo-work.webp",
+      "src": "/media/millo-brand-design.webp",
       "width": 2048,
       "height": 1536,
       "alt": ""
     },
+    "thumbnailBackground": "#e3e3e1",
     "gallery": [],
     "related": [
       "nigerian-made",
