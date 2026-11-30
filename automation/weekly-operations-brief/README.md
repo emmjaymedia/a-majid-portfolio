@@ -1,5 +1,6 @@
 # Weekly Operations Brief
 
+This is a standalone example retained from Abdulmajid Abdurrahim’s previous portfolio. Run commands from this directory. It is not part of the current Next.js app, and the former public replay route is not deployed by this app.
 Project 4 of the AI & Workflow Automation series. An n8n workflow turns two weeks of Google Sheets data into an operations brief. JavaScript calculates the totals shown and week-over-week changes. OpenAI suggests follow-up actions. The brief retains the calculated data when suggestions are unavailable.
 
 [Try the interactive replay](https://a-majid-portfolio-mauve.vercel.app/weekly-operations-brief)

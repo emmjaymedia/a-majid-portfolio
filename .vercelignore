@@ -1,0 +1,11 @@
+.git/
+.next/
+node_modules/
+.env*
+review/
+*.tsbuildinfo
+*.log
+dist/
+automation/
+engineering/
+cms/

@@ -1,4 +1,6 @@
-# Portfolio Studio setup
+# Previous Portfolio Studio setup (archived)
+
+These notes describe the retired static portfolio at Git commit `490052b2f9b25e620fad09edde6f96d28eb440a6`, not the current Next.js portfolio. The current site has no `/admin` route or CMS integration and requires no Supabase environment variables. Content now lives in `data/site.ts` and `data/projects.ts`. The SQL files are retained for historical reference; this release does not modify the existing database. All instructions and provisioning statements below refer to that earlier revision.
 
 The public portfolio is connected to Supabase project `auwbtikrngvcwntsaxxq` (a-majid-portfolio-cms). All eight projects have been imported. `/admin` is the private editor interface. An approved editor account still needs to be created before sign-in can be verified. No local-browser-only save is presented as a published change.
 

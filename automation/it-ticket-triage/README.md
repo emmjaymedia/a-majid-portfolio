@@ -1,5 +1,6 @@
 # IT Support Ticket Triage
 
+This is a standalone example retained from Abdulmajid Abdurrahim’s previous portfolio. Run commands from this directory. It is not part of the current Next.js app, and the former public replay route is not deployed by this app.
 An n8n workflow that sends IT requests to OpenAI for structured classification, applies explicit queue rules, and records the result in Google Sheets. Ambiguous and urgent requests go to human review. An invalid or unavailable model response also goes to review.
 
 [Interactive portfolio replay](https://a-majid-portfolio-mauve.vercel.app/it-ticket-triage)

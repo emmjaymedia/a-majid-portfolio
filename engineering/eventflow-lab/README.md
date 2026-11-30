@@ -1,5 +1,7 @@
 # EventFlow Lab
 
+A standalone engineering example retained from Abdulmajid Abdurrahim’s previous portfolio. Run the commands below inside `engineering/eventflow-lab`; this app has its own dependencies and is excluded from the main portfolio TypeScript build. The old public demo URL is historical and is not deployed by the current portfolio.
+
 A portfolio engineering lab for payment authorization and entity onboarding over Solace PubSub+. Both workflows use synthetic events. The same dashboard design is available as a public browser simulation and as a Next.js/React console connected to a NestJS API.
 
 - [Interactive browser demo](https://a-majid-portfolio-mauve.vercel.app/eventflow-lab)

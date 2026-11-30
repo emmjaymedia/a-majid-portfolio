@@ -1,5 +1,6 @@
 # Meeting Notes to Action Tracker
 
+This is a standalone example retained from Abdulmajid Abdurrahim’s previous portfolio. Run commands from this directory. It is not part of the current Next.js app, and the former public replay route is not deployed by this app.
 Project 3 in the AI & Workflow Automation portfolio. Take meeting notes, extract agreed actions with OpenAI, and add one row per action to Google Sheets. Flag missing owners and deadlines for review.
 
 [Try the interactive replay](https://a-majid-portfolio-mauve.vercel.app/meeting-action-tracker)
