@@ -67,7 +67,7 @@ export const about = {
     second: objective,
   } satisfies Intro,
   portrait: { src: "/media/abdulmajid-about.webp", width: 1200, height: 1200, alt: "Abdulmajid Abdurrahim in a black suit beside stone arches in Doha" } satisfies Media,
-  wide: { src: "/media/about-wide.jpg", width: 1920, height: 953, alt: "Tree-lined street beside a modern glass building" } satisfies Media,
+  wide: { src: "/media/doha-skyline.webp", width: 1350, height: 900, alt: "Doha’s West Bay skyline with a dhow on the water" } satisfies Media,
   bioHeading: "Bio",
   bioName: "Abdulmajid Abdurrahim",
   bio: [
