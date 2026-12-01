@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { workDeck } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { work } from "@/data/site";
 
 export function WorkHero() {
@@ -15,13 +15,13 @@ export function WorkHero() {
       <div className="work-deck hero-enter" aria-hidden="true">
         <div className="work-deck-tilt">
           <div className="work-deck-wheel">
-            {workDeck.map((item, index) => (
+            {projects.map(({ slug, thumbnail, thumbnailBackground }, index) => (
               <Image
-                {...item}
-                key={item.src}
+                {...thumbnail}
+                key={slug}
                 sizes="(max-width: 809px) 22vw, 12vw"
                 className="work-deck-image"
-                style={{ "--angle": `${(index / workDeck.length) * 360}deg` } as CSSProperties}
+                style={{ "--angle": `${(index / projects.length) * 360}deg`, background: thumbnailBackground, objectFit: thumbnailBackground ? "contain" : undefined } as CSSProperties}
               />
             ))}
           </div>
