@@ -55,17 +55,15 @@ export const home = {
   cta: { label: "Read Bio →", href: "/about" },
 };
 
+const aboutLocation = [
+  [part("Born in the green lands of "), part("Nigeria", true)],
+  [part("Working globally from "), part("Qatar", true), part(".")],
+];
+
 export const about = {
   intro: {
-    first: [
-      [part("Born in sunny "), part("Barcelona", true), part(", working")],
-      [part("globally in "), part("New York", true), part(".")],
-    ],
-    compact: [
-      [part("Born in sunny Barcelona, working globally", true)],
-      [part("in New York.", true), part(" I design strategic digital")],
-      [part("experiences that turn attention into action.")],
-    ],
+    first: aboutLocation,
+    compact: [...aboutLocation, ...objective],
     second: objective,
   } satisfies Intro,
   portrait: { src: "/media/abdulmajid-about.webp", width: 1200, height: 1200, alt: "Abdulmajid Abdurrahim in a black suit beside stone arches in Doha" } satisfies Media,
