@@ -125,18 +125,20 @@ export const projects: Project[] = [
     "slug": "nigerian-made",
     "title": "Nigerian Made",
     "tags": [
-      "Branding"
+      "Brand Design"
     ],
     "client": "Nigerian Made",
-    "year": "",
+    "onlineUrl": "https://www.behance.net/gallery/248192995/Nigerian-Made",
+    "year": "2026",
     "description": [
-      "An outdoor campaign promoting handmade bags on Nigerian Made, shown in a street-side billboard mockup."
+      "The Nigerian Made logo was designed as a symbol of pride, authenticity, and trust, combining national identity with marketplace credibility. The waving flag represents Nigeria, cultural ownership, and the brand’s commitment to promoting Nigerian creativity, craftsmanship, and entrepreneurship. The badge element conveys verification and reliability, giving the logo the feel of a seal of approval that reassures buyers that the products on the platform are genuine Nigerian-made commodities.",
+      "The bold geometric “N” represents Nigerian Made and gives the identity a strong, modern, and memorable character, while the check mark symbolizes authenticity, approval, and trust. Together, these elements create a unified symbol of verified Nigerian excellence, positioning Nigerian Made as a platform where local products are recognised, celebrated, trusted, and made accessible to a wider market."
     ],
     "cover": {
-      "src": "/media/nigerian-made-work.webp",
+      "src": "/media/nigerian-made-case-hero.webp",
       "width": 2048,
-      "height": 1102,
-      "alt": "An outdoor campaign promoting handmade bags on Nigerian Made, shown in a street-side billboard mockup."
+      "height": 1107,
+      "alt": "Nigerian Made logo on a green patterned background"
     },
     "thumbnail": {
       "src": "/media/nigerian-made-work.webp",
@@ -144,7 +146,38 @@ export const projects: Project[] = [
       "height": 1102,
       "alt": ""
     },
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/media/nigerian-made-case-stationery.webp",
+        "width": 1424,
+        "height": 1558,
+        "alt": "Green and white Nigerian Made stationery"
+      },
+      {
+        "src": "/media/nigerian-made-case-attributes.webp",
+        "width": 2048,
+        "height": 1103,
+        "alt": "Nigerian Made brand attributes arranged in green seal shapes"
+      },
+      {
+        "src": "/media/nigerian-made-case-posters.webp",
+        "width": 2048,
+        "height": 1154,
+        "alt": "Three Nigerian Made posters displayed outdoors"
+      },
+      {
+        "src": "/media/nigerian-made-case-mobile.webp",
+        "width": 2048,
+        "height": 1107,
+        "alt": "Mobile campaign artwork promoting Nigerian products and craftsmanship"
+      },
+      {
+        "src": "/media/nigerian-made-case-exhibition.webp",
+        "width": 2048,
+        "height": 1107,
+        "alt": "Nigerian Made exhibition stand and banners"
+      }
+    ],
     "related": [
       "movango",
       "coinn"
