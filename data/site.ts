@@ -68,7 +68,7 @@ export const about = {
     ],
     second: objective,
   } satisfies Intro,
-  portrait: { src: "/media/paul-michel-portrait.jpg", width: 715, height: 715, alt: "Portrait of Paul Michel" } satisfies Media,
+  portrait: { src: "/media/abdulmajid-about.webp", width: 1200, height: 1200, alt: "Abdulmajid Abdurrahim in a black suit beside stone arches in Doha" } satisfies Media,
   wide: { src: "/media/about-wide.jpg", width: 1920, height: 953, alt: "Tree-lined street beside a modern glass building" } satisfies Media,
   bioHeading: "Bio",
   bioName: "Abdulmajid Abdurrahim",
