@@ -13,6 +13,7 @@ export type Project = {
   thumbnail: Media;
   thumbnailBackground?: string;
   gallery: Media[];
+  galleryPairCount?: 0;
   related: string[];
 };
 
@@ -146,18 +147,13 @@ export const projects: Project[] = [
       "height": 1102,
       "alt": ""
     },
+    "galleryPairCount": 0,
     "gallery": [
       {
-        "src": "/media/nigerian-made-case-stationery.webp",
-        "width": 1424,
-        "height": 1558,
-        "alt": "Green and white Nigerian Made stationery"
-      },
-      {
-        "src": "/media/nigerian-made-case-attributes.webp",
+        "src": "/media/nigerian-made-case-craft.webp",
         "width": 2048,
-        "height": 1103,
-        "alt": "Nigerian Made brand attributes arranged in green seal shapes"
+        "height": 1006,
+        "alt": "Nigerian Made signage alongside an artisan working at a sewing machine"
       },
       {
         "src": "/media/nigerian-made-case-posters.webp",
