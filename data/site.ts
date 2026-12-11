@@ -51,7 +51,7 @@ export const home = {
   } satisfies Intro,
   featuredCount: 4,
   heading: "About me",
-  summary: [part("I’m a "), part("product design engineer", true), part(" who turns ideas into websites and digital products. I use research to understand what people need, design interfaces that make the next step clear, and work with teams to build and launch them.")],
+  summary: [part("I’m a "), part("technical project and product manager", true), part(" who turns ideas into websites and digital products. I use research to understand what people need, design interfaces that make the next step clear, and lead teams to build and launch them.")],
   cta: { label: "Read Bio →", href: "/about" },
 };
 
@@ -71,18 +71,18 @@ export const about = {
   bioHeading: "Bio",
   bioName: "Abdulmajid Abdurrahim",
   bio: [
-    "I’m Abdulmajid Abdurrahim, a product design engineer and project management professional. I work across user research, product design, and software development, from understanding what people need to building the interfaces and applications they use. I also manage projects through delivery, helping teams define scope, set priorities, and make technical decisions that serve both users and the business. My experience spans creative studios, technology products, energy, and operations.",
+    "I’m Abdulmajid Abdurrahim, a technical project and product manager with a background in product design, software engineering and IT. I work across user research, product design, and software development, from understanding what people need to building the interfaces and applications they use. I also manage projects through delivery, helping teams define scope, set priorities, and make technical decisions that serve both users and the business. My experience spans creative studios, technology products, energy, and operations.",
   ],
   cv: { label: "View my LinkedIn", href: "https://www.linkedin.com/in/abdulmajid-abdurrahim/" },
   experienceHeading: "Experience",
   experience: [
     { role: "Technical Project Manager at Baynor AI", period: "2026–Present" },
-    { role: "Product Lead at Veoc Tech", period: "2026" },
-    { role: "Senior Product Designer at Sendeva", period: "2026" },
-    { role: "Senior Software Engineer at Amikoba Ltd", period: "2024–2026" },
-    { role: "Product Lead at Indices Studios", period: "2024–2025" },
+    { role: "Senior Product Engineer at Sendeva", period: "2026–Present" },
+    { role: "Senior Software Engineer at Amikoba", period: "2024–2026" },
+    { role: "IT & Security Ops Manager at Greenenergy", period: "2021–2024" },
+    { role: "Freelance PM & Product Designer", period: "2021–Present" },
   ],
-  services: { label: "Services", values: ["Product Design", "Development", "Branding", "AI Engineering", "Design Engineering"] },
+  services: { label: "Services", values: ["Project Delivery", "Product Strategy", "Product Design", "Development", "AI Delivery"] },
   industries: { label: "Industries", values: ["Design", "Technology", "Energy", "E-Commerce", "Manufacturing"] },
   brands: ["FIGMA", "GitHUB", "REACT", "PYTHON", "NEXT.js"],
   cta: { label: "View works →", href: "/work" },
@@ -95,8 +95,8 @@ export const work = {
 };
 
 export const profile = {
-  services: { label: "Services", values: ["Branding", "UX/UI Design", "Development", "Animation", "Art Direction"] },
-  industries: { label: "Industries", values: ["Design", "Technology", "Fashion", "Sport", "Beauty"] },
+  services: { label: "Services", values: ["Project Delivery", "Product Strategy", "UX/UI Design", "Development", "Branding"] },
+  industries: { label: "Industries", values: ["Design", "Technology", "Energy", "E-Commerce", "Manufacturing"] },
   brands: ["FIGMA", "GitHUB", "REACT", "PYTHON", "NEXT.js", "Node", "Angular"],
 };
 
