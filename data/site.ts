@@ -84,7 +84,7 @@ export const about = {
   ],
   services: { label: "Services", values: ["Project Delivery", "Product Strategy", "Product Design", "Development", "AI Delivery"] },
   industries: { label: "Industries", values: ["Design", "Technology", "Energy", "E-Commerce", "Manufacturing"] },
-  brands: ["FIGMA", "GitHUB", "REACT", "PYTHON", "NEXT.js"],
+  brands: ["FIGMA", "GITHUB", "REACT", "PYTHON", "NEXT.JS"],
   cta: { label: "View works →", href: "/work" },
 };
 
@@ -97,7 +97,7 @@ export const work = {
 export const profile = {
   services: { label: "Services", values: ["Project Delivery", "Product Strategy", "UX/UI Design", "Development", "Branding"] },
   industries: { label: "Industries", values: ["Design", "Technology", "Energy", "E-Commerce", "Manufacturing"] },
-  brands: ["FIGMA", "GitHUB", "REACT", "PYTHON", "NEXT.js", "Node", "Angular"],
+  brands: ["FIGMA", "GITHUB", "REACT", "PYTHON", "NEXT.JS", "NODE", "ANGULAR"],
 };
 
 export const projectLabels = {
