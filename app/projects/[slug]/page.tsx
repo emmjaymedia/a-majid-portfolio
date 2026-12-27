@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CaseStudy } from "@/components/case-study";
 import { ProjectGallery } from "@/components/project-gallery";
 import { ProjectGrid } from "@/components/project-grid";
 import { ProjectHero } from "@/components/project-hero";
@@ -28,6 +29,15 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = await getProject(params);
   const related = project.related.flatMap((slug) => projects.find((item) => item.slug === slug) ?? []);
+
+  if (project.caseStudy) {
+    return (
+      <>
+        <CaseStudy project={project} study={project.caseStudy} />
+        <ProjectGrid projects={related} heading={projectLabels.more} />
+      </>
+    );
+  }
 
   return (
     <>

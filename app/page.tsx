@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     <>
       <BrandHero intro={home.intro} />
-      <ProjectGrid projects={projects.slice(0, home.featuredCount)} priority />
+      <ProjectGrid projects={home.featured.flatMap((slug) => projects.find((project) => project.slug === slug) ?? [])} priority />
       <ProfilePanel />
     </>
   );

@@ -1,3 +1,6 @@
+import type { CaseStudy } from "./case-study";
+import { pucketCaseStudy, pucketCover, pucketThumbnail } from "./case-studies/pucket";
+
 export type Media = { src: string; width: number; height: number; alt: string };
 
 export type Project = {
@@ -15,9 +18,27 @@ export type Project = {
   gallery: Media[];
   galleryPairCount?: 0;
   related: string[];
+  /** A long-form, chaptered case study. Projects without one use the standard layout. */
+  caseStudy?: CaseStudy;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "pucket",
+    title: "Pucket",
+    tags: ["Product Design", "Fintech"],
+    client: "Personal project",
+    services: ["Product strategy", "UI/UX design", "Brand identity"],
+    year: "2026",
+    description: [
+      "Pucket is a US money app for freelancers. One link gets them paid by any client, every fee shows before the money lands, and a share of each payment moves to a Tax pot.",
+    ],
+    cover: pucketCover,
+    thumbnail: pucketThumbnail,
+    gallery: [],
+    related: ["coinn", "kuwo"],
+    caseStudy: pucketCaseStudy,
+  },
   {
     "slug": "vora-studio",
     "title": "VORA Studio",

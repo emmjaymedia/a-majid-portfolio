@@ -58,7 +58,7 @@ void main() {
 
 type Surface = {
   node: HTMLElement;
-  image: HTMLImageElement | null;
+  image: HTMLImageElement | HTMLVideoElement | null;
   texture: WebGLTexture | null;
   source: string;
   failedSource: string;
@@ -79,7 +79,7 @@ export function connectViewportDistortion() {
 }
 
 function mountRenderer(): (() => void) | undefined {
-  const nodes = document.querySelectorAll<HTMLElement>('.project-card-link:not([data-image-fit=contain]), .media, .profile-panel, .project-overview, .bio-copy');
+  const nodes = document.querySelectorAll<HTMLElement>('.project-card-link:not([data-image-fit=contain]), .media, .profile-panel, .project-overview, .bio-copy, .cs-panel');
   if (!nodes.length) return;
   const canvas = document.createElement('canvas');
   canvas.className = 'viewport-distortion';
@@ -91,7 +91,7 @@ function mountRenderer(): (() => void) | undefined {
   let buffer: WebGLBuffer | null = null;
   let blank: WebGLTexture | null = null;
   let contextLost = false;
-  const surfaces: Surface[] = Array.from(nodes, node => ({ node, image: node.querySelector('img'), texture: null, source: '', failedSource: '', visible: false }));
+  const surfaces: Surface[] = Array.from(nodes, node => ({ node, image: node.querySelector<HTMLImageElement | HTMLVideoElement>('img, video'), texture: null, source: '', failedSource: '', visible: false }));
   let frame = 0;
   let disposed = false;
   let lastTime = 0;
@@ -149,8 +149,13 @@ function mountRenderer(): (() => void) | undefined {
     function upload(surface: Surface) {
       const image = surface.image;
       if (!image) return true;
-      const source = image.currentSrc || image.src;
-      if (!image.complete || !image.naturalWidth || source === surface.failedSource) {
+      const video = image instanceof HTMLVideoElement ? image : null;
+      // A playing video gets a fresh texture every frame; a paused one keeps its last frame.
+      const source = (image.currentSrc || image.src) + (video ? `#${video.paused ? 'still' : video.currentTime}` : '');
+      const ready = video ? video.readyState >= 2 && video.videoWidth > 0 : (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0;
+      if (!ready || source === surface.failedSource) {
+        // Keep showing the previous frame while a video seeks or loops.
+        if (video && surface.source) return true;
         surface.node.classList.remove('distortion-ready');
         return false;
       }
@@ -187,11 +192,13 @@ function mountRenderer(): (() => void) | undefined {
       gl!.clearColor(0,0,0,0); gl!.clear(gl!.COLOR_BUFFER_BIT);
       gl!.uniform2f(uniforms.viewport,width,height); gl!.uniform1f(uniforms.velocity,velocity);
       let visible = false;
+      let playing = false;
       for (const surface of surfaces) {
         if (!surface.visible) continue;
         const rect = surface.node.getBoundingClientRect();
         if (rect.bottom < -30 || rect.top > height+30 || !rect.width || !rect.height) continue;
         visible = true;
+        if (surface.image instanceof HTMLVideoElement && !surface.image.paused) playing = true;
         if (!upload(surface)) continue;
         const style = getComputedStyle(surface.node);
         let opacity = Number(style.opacity);
@@ -208,7 +215,10 @@ function mountRenderer(): (() => void) | undefined {
         } else gl!.bindTexture(gl!.TEXTURE_2D,blank);
         gl!.uniform4f(uniforms.rect,rect.left,rect.top,rect.width,rect.height);
         gl!.uniform2f(uniforms.box,rect.width,rect.height);
-        gl!.uniform2f(uniforms.imageSize,surface.image?.naturalWidth || 1,surface.image?.naturalHeight || 1);
+        const media = surface.image;
+        const naturalWidth = media instanceof HTMLVideoElement ? media.videoWidth : media?.naturalWidth;
+        const naturalHeight = media instanceof HTMLVideoElement ? media.videoHeight : media?.naturalHeight;
+        gl!.uniform2f(uniforms.imageSize,naturalWidth || 1,naturalHeight || 1);
         gl!.uniform1f(uniforms.textured,surface.image ? 1 : 0);
         gl!.uniform1f(uniforms.opacity,opacity);
         gl!.uniform1f(uniforms.radius,Math.min(parseFloat(style.borderRadius)||6,rect.width/2,rect.height/2));
@@ -217,7 +227,7 @@ function mountRenderer(): (() => void) | undefined {
         gl!.drawArrays(gl!.TRIANGLES,0,vertices.length/2);
         surface.node.classList.add('distortion-ready');
       }
-      if (visible && (time < animateUntil || velocity !== 0)) queue();
+      if (visible && (time < animateUntil || velocity !== 0 || playing)) queue();
       else lastTime=0;
     }
     const intersection = new IntersectionObserver(entries => {
@@ -231,6 +241,8 @@ function mountRenderer(): (() => void) | undefined {
     surfaces.forEach(({ node, image }) => {
       intersection.observe(node); resize.observe(node);
       image?.addEventListener('load', animate);
+      image?.addEventListener('loadeddata', animate);
+      image?.addEventListener('play', animate);
     });
     const visibility = () => {
       cancelAnimationFrame(frame); frame = 0; lastTime=0; lastScroll=window.scrollY; velocity=0;
@@ -250,7 +262,7 @@ function mountRenderer(): (() => void) | undefined {
     return () => {
       disposed=true; cancelAnimationFrame(frame); restore();
       intersection.disconnect(); resize.disconnect();
-      surfaces.forEach(({ image }) => image?.removeEventListener('load',animate));
+      surfaces.forEach(({ image }) => { image?.removeEventListener('load',animate); image?.removeEventListener('loadeddata',animate); image?.removeEventListener('play',animate); });
       window.removeEventListener('scroll',animate); window.removeEventListener('resize',animate);
       document.removeEventListener('pointerover',animate); document.removeEventListener('pointerout',animate);
       document.removeEventListener('focusin',animate); document.removeEventListener('focusout',animate);
