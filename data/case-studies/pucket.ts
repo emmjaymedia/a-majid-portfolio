@@ -18,6 +18,7 @@ export const pucketCover = image("hero-cover", 1400, 788, "Pucket’s Get paid. 
 export const pucketThumbnail = image("thumbnail", 880, 880, "");
 
 export const pucketCaseStudy: CaseStudy = {
+  accent: "#00803a",
   logo: { src: `${dir}/pucket-logo.svg`, width: 841, height: 290, alt: "Pucket" },
   tagline: ["Get paid.", "Keep more."],
   lede: "A US money app for freelancers. One link gets them paid by any client, every fee shows before the money lands, and tax is set aside before they spend.",

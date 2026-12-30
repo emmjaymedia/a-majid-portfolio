@@ -50,7 +50,7 @@ export const home = {
     second: homeIntroSecond,
   } satisfies Intro,
   /** Projects shown on the home page, in order. */
-  featured: ["pucket", "millo", "nigerian-made", "movango"],
+  featured: ["plumbline", "pucket", "millo", "nigerian-made", "movango", "vora-studio"],
   heading: "About me",
   summary: [part("I’m a "), part("technical project and product manager", true), part(" who turns ideas into websites and digital products. I use research to understand what people need, design interfaces that make the next step clear, and lead teams to build and launch them.")],
   cta: { label: "Read Bio →", href: "/about" },
