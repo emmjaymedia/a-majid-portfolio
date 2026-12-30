@@ -470,7 +470,7 @@ a:active, button:active { opacity: .72; }
 @keyframes fade-only { from { opacity: .001; } to { opacity: 1; } }
 
 /* Long-form case study: sticky chapter notes beside a stack of media, after the reference studio layout. */
-.case-study { --project-accent: #00803a; display: grid; gap: var(--gap); }
+.case-study { display: grid; gap: var(--gap); }
 .cs-hero { display: grid; padding-top: calc(var(--step) * 8); }
 .cs-title { font-size: clamp(54px, 9.3vw, 150px); }
 .cs-title span:first-child { color: var(--text-primary); }

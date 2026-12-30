@@ -78,7 +78,7 @@ function Aside({ study, chapter }: { study: Study; chapter: Chapter }) {
 
 export function CaseStudy({ project, study }: { project: Project; study: Study }) {
   return (
-    <article className="case-study">
+    <article className="case-study" style={{ "--project-accent": study.accent } as CSSProperties}>
       <section className="cs-hero" aria-labelledby="case-title">
         <h1 id="case-title" className="display-title cs-title hero-enter">
           <span>{project.title}</span>

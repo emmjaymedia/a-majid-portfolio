@@ -1,4 +1,5 @@
 import type { CaseStudy } from "./case-study";
+import { plumblineCaseStudy, plumblineCover, plumblineThumbnail } from "./case-studies/plumbline";
 import { pucketCaseStudy, pucketCover, pucketThumbnail } from "./case-studies/pucket";
 
 export type Media = { src: string; width: number; height: number; alt: string };
@@ -24,6 +25,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "plumbline",
+    title: "Plumbline",
+    tags: ["Product Design", "AI · SaaS"],
+    client: "Personal project",
+    services: ["Product strategy", "UI/UX design", "Brand identity", "Motion"],
+    year: "2026",
+    description: [
+      "Plumbline is an AI project dashboard concept. It forecasts which projects will run late, explains why, and drafts a recovery plan that a person approves.",
+    ],
+    cover: plumblineCover,
+    thumbnail: plumblineThumbnail,
+    gallery: [],
+    related: ["pucket", "coinn"],
+    caseStudy: plumblineCaseStudy,
+  },
+  {
     slug: "pucket",
     title: "Pucket",
     tags: ["Product Design", "Fintech"],
@@ -36,7 +53,7 @@ export const projects: Project[] = [
     cover: pucketCover,
     thumbnail: pucketThumbnail,
     gallery: [],
-    related: ["coinn", "kuwo"],
+    related: ["plumbline", "coinn"],
     caseStudy: pucketCaseStudy,
   },
   {

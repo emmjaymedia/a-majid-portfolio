@@ -23,6 +23,8 @@ export type Chapter = {
 };
 
 export type CaseStudy = {
+  /** The project’s own colour, for labels and figures. */
+  accent: string;
   logo: Media;
   tagline: string[];
   lede: string;
